@@ -1,0 +1,110 @@
+# ICCAD 2026 FloorSet Challenge —— 项目说明
+
+> 本文件替代原来的 `workspace/introduction.md`（那份是 AI 生成、有 3 处错误，已弃用）。
+> 一切以 `FloorplanningContest_ICCAD_2026_v10.pdf` + `FloorSet/iccad2026contest/` 代码为准。
+
+## 1. 任务
+
+把 `k` 个矩形 block 放到 2D 平面上，输出每块的 `(x, y, w, h)`（左下角 + 宽高）。
+没有固定画布：包围盒（bbox）由解自己决定，但要在 bbox 上满足 boundary 约束。
+目标是最小化 **HPWL + bbox 面积**，同时满足硬约束、尽量少违反软约束，并且要快。
+
+## 2. 评分
+
+```
+Cost = min( (1 + 0.5·(HPWL_gap + Area_gap)) · exp(2·V_rel) · max(0.7, R^0.3),  M-1e-6 )
+     = M = 10       若任一硬约束违反（不可行）
+
+Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
+```
+
+四个必须记住的性质：
+
+1. **gap 从下方 clamp 到 0**（`max(0, ·)`，只在 evaluator 里，PDF 没写）→ 比 baseline 好不加分。
+2. **面积项几乎免费**：GT 填充率中位 97.1%，只要零浪费铺砌，`bbox = Σarea < baseline` → area gap ≤ 0。
+3. **软约束很贵**：`V_rel = 违约数 / N_soft`，`N_soft` 中位 44.5 → 每违反 1 个 ≈ ×1.046 ≈ 9% 的 gap 等价。
+4. **运行时间**：`max(0.7, R^0.3)`，快 3× 到顶（−30%）；本地 evaluator 固定 `R=1.0`。
+
+权重：n=116–120 占 34%，n≥101 占 81% → **大实例决定名次**。
+
+## 3. 约束
+
+| 类型 | 内容 | 判定 |
+|---|---|---|
+| 硬 | 无重叠 | 交面积 = 0；共边允许；容差 1e-6 |
+| 硬 | 面积 | 非 fixed/preplaced 块：`|w·h − a|/a ≤ 1%` |
+| 硬 | fixed | `(w,h)` 与输入完全一致（tol 1e-4） |
+| 硬 | preplaced | `(x,y,w,h)` 全部一致 |
+| 软 | boundary | bitmask 1=左 2=右 4=上 8=下；贴**解自身 bbox** 的边/角；eps 1e-6 |
+| 软 | grouping(cluster) | 组内块共享边连成一个连通分量，违反 = `c_p − 1` |
+| 软 | MIB | 组内 `(w,h)` 相同，违反 = `s_q − 1`（按 4 位小数比较） |
+
+`N_soft = |boundary| + Σ(|G_p|−1) + Σ(|M_q|−1)`。
+
+## 4. 数据
+
+| 目录 | 内容 | 规模 |
+|---|---|---|
+| `FloorSet/LiteTensorData/` | 训练集（HF 下载的 FloorSet-Lite） | 100 worker × 90 文件 × 112 = **1,008,000** layout，23 GB |
+| `FloorSet/LiteTensorDataTest/` | 验证集 | **100** case（`config_21..120`，每档 1 个） |
+| `FloorSet/floorset_lite/` | 20 个 worker 的部分副本 | 与训练集**逐字节相同**，冗余，待删 |
+
+格式：
+
+- 验证集 `inputs = (area[n], b2b[E,3], p2b[E,3], pins[P,2], constraints[n,5])`，
+  `labels = (polygons[n,14,2], metrics[8])`；`metrics = [area, n_pins, n_nets, n_b2b, n_p2b, n_hard, b2b_wl, p2b_wl]`。
+- 训练集 `inputs[0]` 是 `[n,6]`（面积 + 5 列约束），`labels = (tree[n-1,3], fp[n,4]=(w,h,x,y), metrics[8])`。
+- `constraints` 5 列：`fixed, preplaced, mib, cluster, boundary`。
+
+验证集实测统计（100 例）：
+
+- 块数 21–120；`fixed` 1–17 块、`preplaced` 1–9 块、MIB 恰 1 组（3–7 块）、cluster 3–4 组（约 20 块）、boundary 11–37 块
+- GT 填充率 95.4%–98.7%（中位 97.1%）；GT 布局 **0/100 是切片结构**
+- MIB 组内面积完全相同；fixed 块 `w·h` 精确等于面积目标，宽高比 0.33–3.0
+- preplaced 位置任意，锚点 hull 中位占 GT bbox 19.5%（大实例 78–91%）
+
+## 5. 环境
+
+- Python 3.14.5，`torch 2.14.0+cpu`（**无 GPU**），numpy 2.4.6，shapely 2.1.2
+- 跑评测（务必在可写目录里跑，结果 JSON 写到 cwd）：
+  ```powershell
+  cd D:\eda_project\work
+  python ..\FloorSet\iccad2026contest\iccad2026_evaluate.py `
+      --evaluate ..\FloorSet\iccad2026contest\optimizer_template.py `
+      --data-path D:\eda_project\FloorSet -o result.json
+  ```
+- 注意 `lite_dataset.py` 用 `floorset_lite/worker*` 判断训练集是否已下载，而完整数据在
+  `LiteTensorData/` → 不修就会触发联网重下。
+
+## 6. 已测数据（本机）
+
+| 实验 | 结果 |
+|---|---|
+| 官方模板 `optimizer_template.py` | **100/100 不可行**（全 10.0），hpwl gap 90–180%，中位 11 s |
+| 零浪费行铺砌 + 谱序 | area gap 中位 **−2.9%**（够用），hpwl gap 中位 **+34.9%**，cost ≈1.18 |
+| SP 解码器（Fenwick） | 中位 **0.064 ms**，最大 0.64 ms；无重叠；行铺砌的 SP 可**精确**解回（100/100） |
+| 随机 SP（方块） | 密度 0.36，hpwl gap +229% |
+| 谱序 SP（方块） | 密度 0.27 |
+| 从行铺砌 SP 做一次 swap | 密度 1.00 → 0.72–0.85；形状微调只能救回 0.87 |
+
+**结论**：SP 能表示零浪费布局，但「零浪费」在 SP 空间里是很薄的一层；随机 move 会让面积
+立刻变差。所以 SP 的 SA 必须把 area 放进目标函数，并且**初值一定要用行铺砌/切片构造**。
+
+## 7. 路线
+
+| 阶段 | 内容 | 验收 |
+|---|---|---|
+| 0 | 环境/数据整理、evaluator 跑通 | 100 例表格 |
+| 1 | SP 解码器 + 行铺砌初值 + 形状后处理 | 密度 ≥0.97，解码 <0.1 ms |
+| 2 | SA（move: 序列 swap/insert、形状、行切分），目标 = 官方 cost | 100/100 可行 |
+| 3 | 约束层：preplaced 锚点、boundary 槽位、cluster 合并、MIB 同形 | V_rel ≈ 0 |
+| 4 | 训练集大规模自评（GT 当最优基准） | 全尺寸 gap 曲线 |
+| 5 | ML warm start（GNN 预测初始序列/顺序） | 同 runtime 下对比 |
+
+## 8. 风险
+
+- **SP + 面积**：如上，SP 拓扑容易浪费 10%+ 面积 → cost +5%。若阶段 2 收不回来，退路是
+  换成切片树/行式表示（同一套 SA，只换解码器），并把这个对比写成报告的一节。
+- **preplaced**：锚点把坐标系钉死，零浪费铺砌会留下空隙（waste 预算只有 3%）。
+- **fixed 块**：宽高固定，会主导所在行/列的高度，可能破坏完美铺砌。
+- **运行时间**：2 s 预算 ≈ 3 万次解码（按 0.064 ms），SA 的迭代预算要按这个倒推。

@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.pyc
+.chrome/
+_smoke.json
+dashboard.png
+_dash.js
+_dash_test.js

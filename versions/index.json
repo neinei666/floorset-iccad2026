@@ -1,0 +1,20 @@
+[
+ {
+  "id": "v1",
+  "name": "row tiling (feasible, no constraints)",
+  "date": "2026-10-29T21:05:55",
+  "total_score": 6.1707231891165115,
+  "num_feasible": 100,
+  "avg_runtime": 0.014698888997081667,
+  "notes": "zero-waste rows next to the preplaced hull; spectral order; fixed dims + preplaced exact; boundary/cluster/MIB ignored"
+ },
+ {
+  "id": "v0",
+  "name": "official template (B*-tree SA)",
+  "date": "2026-10-29T21:06:05",
+  "total_score": 10.0,
+  "num_feasible": 0,
+  "avg_runtime": 16.36517428636551,
+  "notes": "shipped with the repo; ignores fixed/preplaced, 100/100 infeasible"
+ }
+]
