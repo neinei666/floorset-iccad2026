@@ -101,7 +101,36 @@ Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
 | 4 | 训练集大规模自评（GT 当最优基准） | 全尺寸 gap 曲线 |
 | 5 | ML warm start（GNN 预测初始序列/顺序） | 同 runtime 下对比 |
 
-## 8. 风险
+## 8. 工具与工作流
+
+```
+work/
+├─ optimizers/          每个版本一个 solver 文件（v1_rowtiling.py …）
+├─ versions/            <id>.json（每个 case 的完整指标）+ index.json
+├─ run_eval.py          跑一个 solver，产出/更新一个版本记录
+├─ make_dashboard.py    把所有版本合成 dashboard.html（自包含，双击即可开）
+├─ dashboard.html       可视化看板
+├─ sp.py                SP 解码器（Fenwick O(n log n)）
+└─ CHANGELOG.md         版本表 + 决策记录
+```
+
+新增一个版本（三步）：
+
+```powershell
+cd D:\eda_project\work
+python run_eval.py --optimizer optimizers\v2_constraints.py --id v2 --name "constraint-aware" --notes "boundary+cluster+MIB"
+python make_dashboard.py
+git add -A; git commit -m "v2: ..."; git tag v2
+```
+
+看板能回答的问题：
+
+- 每个版本的 **总分 / 可行数 / 平均耗时**，以及随规模变化的 cost 曲线；
+- 某个版本里，**HPWL gap × Area gap** 的散点（点大小 = 软约束违反比例）→ 一眼看出该优化哪一项；
+- 三类软约束**违约来源**的堆叠比较；
+- 任意两个版本**逐 case 的 cost diff**（变好/变差 Top 8）。
+
+## 9. 风险
 
 - **SP + 面积**：如上，SP 拓扑容易浪费 10%+ 面积 → cost +5%。若阶段 2 收不回来，退路是
   换成切片树/行式表示（同一套 SA，只换解码器），并把这个对比写成报告的一节。
