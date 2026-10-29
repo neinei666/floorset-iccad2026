@@ -9,6 +9,24 @@
 没有固定画布：包围盒（bbox）由解自己决定，但要在 bbox 上满足 boundary 约束。
 目标是最小化 **HPWL + bbox 面积**，同时满足硬约束、尽量少违反软约束，并且要快。
 
+### 1.1 「固定轮廓」到底取消了没有？（已确认：取消了）
+
+这个点很容易被 PDF 误导，结论如下，证据三条：
+
+1. **PDF 第 3–5 页的 Problem Statement 里没有任何画布尺寸/轮廓约束**。硬约束只有 4 条
+   （面积和尺寸、无重叠、fixed 不可变、preplaced 不可变）；`Expected Output` 只要求
+   左下角坐标和宽高，从没给过画布大小。PDF 里出现的 "fixed-outline floorplanning"
+   是**问题背景/文献术语**，"rectangular blocks with a fixed rectangular outline"
+   是**数据集的生成方式**，都不是本竞赛的约束。
+2. **仓库 README 的 Constraint Relaxations 表**明确写着：
+   `Fixed Outline ✅ Removed — No fixed canvas size; compactness is implicitly optimized
+   via bounding box area ...`（和 `Aspect Ratio ✅ Relaxed`、浮点坐标一起列的）。
+3. **evaluator 代码里没有任何画布检查**：`calculate_bbox_area()` 从解本身算 bbox，
+   boundary 判定用的也是解的 bbox（`x_min_bb … y_max_bb`）。
+
+所以：**轮廓由你的解决定，boundary 是唯一和"边界"有关的东西，而且它是软约束。**
+推论：把布局整体平移不影响分数；bbox 越小越好（但低于 baseline 不再加分）。
+
 ## 2. 评分
 
 ```
@@ -45,9 +63,12 @@ Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
 
 | 目录 | 内容 | 规模 |
 |---|---|---|
-| `FloorSet/LiteTensorData/` | 训练集（HF 下载的 FloorSet-Lite） | 100 worker × 90 文件 × 112 = **1,008,000** layout，23 GB |
+| `FloorSet/floorset_lite/` | 训练集（HF 的 FloorSet-Lite） | 100 worker × 90 文件 × 112 = **1,008,000** layout，23.3 GB |
 | `FloorSet/LiteTensorDataTest/` | 验证集 | **100** case（`config_21..120`，每档 1 个） |
-| `FloorSet/floorset_lite/` | 20 个 worker 的部分副本 | 与训练集**逐字节相同**，冗余，待删 |
+
+> 2026-10-29 已整理：删掉了 20 个 worker 的冗余副本；把原来叫 `LiteTensorData/` 的完整训练集
+> 改名成 `floorset_lite/`——这正是 `lite_dataset.py` 里 `is_dataset_downloaded()` 期望的名字，
+> 所以训练 loader 现在开箱可用（实测 `len(dataset) = 1,008,000`），不会再触发联网重下。
 
 格式：
 
@@ -73,15 +94,16 @@ Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
       --evaluate ..\FloorSet\iccad2026contest\optimizer_template.py `
       --data-path D:\eda_project\FloorSet -o result.json
   ```
-- 注意 `lite_dataset.py` 用 `floorset_lite/worker*` 判断训练集是否已下载，而完整数据在
-  `LiteTensorData/` → 不修就会触发联网重下。
+- 注意 `lite_dataset.py` 用 `floorset_lite/worker*` 判断训练集是否已下载（已按此命名）。
 
 ## 6. 已测数据（本机）
 
 | 实验 | 结果 |
 |---|---|
 | 官方模板 `optimizer_template.py` | **100/100 不可行**（全 10.0），hpwl gap 90–180%，中位 11 s |
-| 零浪费行铺砌 + 谱序 | area gap 中位 **−2.9%**（够用），hpwl gap 中位 **+34.9%**，cost ≈1.18 |
+| 　└ 不可行的直接原因 | 不是重叠（overlaps=0）、也不是面积违规（area_viol=0），而是 **`dimension_violations`**：它的 SA 会 `move_rotate` 任意块，把 fixed 块的宽高转反；而且 B*-tree 从 (0,0) 开始排，preplaced 块的 (x,y) 根本没被钉住 |
+| v1 行铺砌（零浪费 + 谱序 + 锚点旁挂） | 100/100 **可行**，total **6.17**；V_rel 0.76（boundary/grouping/MIB 全没做），area gap +0.23~+1.06 |
+| 零浪费行铺砌（无约束版，离线测） | area gap 中位 **−2.9%**（够用），hpwl gap 中位 **+34.9%** |
 | SP 解码器（Fenwick） | 中位 **0.064 ms**，最大 0.64 ms；无重叠；行铺砌的 SP 可**精确**解回（100/100） |
 | 随机 SP（方块） | 密度 0.36，hpwl gap +229% |
 | 谱序 SP（方块） | 密度 0.27 |

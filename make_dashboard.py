@@ -235,32 +235,38 @@ function drawScatter() {
 /* ---------- violations ---------- */
 function drawViol() {
   const host = document.getElementById("chartViol");
-  const w = 900, h = 60 + V.length * 42, pad = {l: 150, r: 20, t: 18, b: 26};
+  const w = 900, h = 66 + V.length * 44, pad = {l: 210, r: 30, t: 20, b: 26};
   const s = svgIn(host, w, h);
   const tot = V.map(v => {
     const cs = C[v.id] || [];
     const b = cs.reduce((a, c) => a + (c.v_boundary || 0), 0);
     const g = cs.reduce((a, c) => a + (c.v_grouping || 0), 0);
     const m = cs.reduce((a, c) => a + (c.v_mib || 0), 0);
-    return {v, b, g, m, t: b + g + m};
+    return {v, b, g, m, t: b + g + m, known: cs.some(c => c.v_boundary !== null && c.v_boundary !== undefined)};
   });
   const xmax = Math.max(1, ...tot.map(t => t.t));
   const X = v => pad.l + v / xmax * (w - pad.l - pad.r);
-  const parts = [["boundary", "#8a2b2b"], ["grouping", "#2b6a8a"], ["mib", "#3f7d3f"]];
+  // legend note: three stacked categories
+  const parts = [["b", "boundary", "#8a2b2b"], ["g", "grouping", "#2b6a8a"], ["m", "mib", "#3f7d3f"]];
   tot.forEach((t, i) => {
-    const y = pad.t + i * 42;
-    add(s, "text", {x: pad.l - 10, y: y + 13, "text-anchor": "end", "font-size": 11.5, fill: "#1c1f23"},
-        `${t.v.id} ${t.v.name}`.slice(0, 26));
+    const y = pad.t + i * 44;
+    const label = `${t.v.id}  ${t.v.name}`;
+    add(s, "text", {x: pad.l - 12, y: y + 14, "text-anchor": "end", "font-size": 11.5, fill: "#1c1f23"},
+        label.length > 26 ? label.slice(0, 25) + "…" : label);
+    if (!t.known) {
+      add(s, "text", {x: pad.l + 2, y: y + 14, "font-size": 10.5, fill: "#9aa0a6"}, "无分项数据");
+      return;
+    }
     let acc = 0;
-    parts.forEach(([k, col]) => {
+    parts.forEach(([k, , col]) => {
       const wd = X(acc + t[k]) - X(acc);
-      if (wd > 0) add(s, "rect", {x: X(acc), y: y, width: Math.max(0, wd), height: 20, fill: col, opacity: 0.85});
+      if (wd > 0.4) add(s, "rect", {x: X(acc), y: y, width: wd, height: 20, fill: col, opacity: 0.88});
       acc += t[k];
     });
-    add(s, "text", {x: X(acc) + 6, y: y + 14, "font-size": 10.5, fill: "#6b7280"}, t.t ? t.t : "n/a");
+    add(s, "text", {x: X(acc) + 7, y: y + 14, "font-size": 10.5, fill: "#6b7280"}, String(t.t));
   });
-  document.getElementById("legendViol").innerHTML = parts.map(([k, c]) =>
-    `<span><span class="dot" style="background:${c}"></span>${k}</span>`).join("");
+  document.getElementById("legendViol").innerHTML = parts.map(([, lab, c]) =>
+    `<span><span class="dot" style="background:${c}"></span>${lab}</span>`).join("");
 }
 
 /* ---------- diff ---------- */

@@ -20,6 +20,12 @@
 ## 方案演进（决策记录）
 
 - **2026-10-29** 放弃 `workspace/introduction.md`（AI 生成、3 处错误），改以 PDF + evaluator 为准。
+- **2026-10-29** **确认「固定轮廓」已被取消**。三条证据：① PDF 的 Problem Statement 里 4 条硬约束
+  没有画布约束、Expected Output 也没给画布尺寸；② 仓库 README 的 Constraint Relaxations 表写着
+  `Fixed Outline ✅ Removed`；③ evaluator 里 `calculate_bbox_area()` 从解本身算 bbox，boundary
+  也以解的 bbox 为参照。PDF 里的 "fixed-outline" 只是问题背景/数据集生成方式。
+- **2026-10-29** 数据整理：删掉 20 worker 的冗余副本（与完整集逐字节相同）；把 `LiteTensorData/`
+  改名为 `floorset_lite/`（官方 `is_dataset_downloaded()` 期望的名字），训练 loader 实测 1,008,000 条。
 - **2026-10-29** SP 解码器实测：Fenwick O(n log n)，中位 0.064 ms；行铺砌的 SP 可精确解回（100/100）。
   随机 SP 密度只有 0.36，且一次 swap 就从 1.00 掉到 0.8 → **SP 的 SA 必须用构造性初值 + 显式面积项**。
 - **2026-10-29** 确定先用「SP/行铺砌 + SA + 显式约束层」拿到可行解，ML 作为 warm start 后加。
