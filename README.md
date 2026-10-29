@@ -129,12 +129,17 @@ Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
 work/
 ├─ optimizers/          每个版本一个 solver 文件（v1_rowtiling.py …）
 ├─ versions/            <id>.json（每个 case 的完整指标）+ index.json
+├─ docs/                代码导读（00 结构/版本管理、01 v1、02 v2）
+├─ probes/              一次性探索脚本（读数据、量指标）
 ├─ run_eval.py          跑一个 solver，产出/更新一个版本记录
 ├─ make_dashboard.py    把所有版本合成 dashboard.html（自包含，双击即可开）
 ├─ dashboard.html       可视化看板
 ├─ sp.py                SP 解码器（Fenwick O(n log n)）
 └─ CHANGELOG.md         版本表 + 决策记录
 ```
+
+**想读代码**：从 [`docs/00_项目结构与版本管理.md`](docs/00_项目结构与版本管理.md) 开始，
+它讲清目录、git 用法和阅读顺序；然后 `docs/01_v1_详解.md` → `docs/02_v2_详解.md`。
 
 新增一个版本（三步）：
 
