@@ -16,5 +16,14 @@
   "num_feasible": 0,
   "avg_runtime": 16.36517428636551,
   "notes": "shipped with the repo; ignores fixed/preplaced, 100/100 infeasible"
+ },
+ {
+  "id": "v2",
+  "name": "constraint rows + dense fallback",
+  "date": "2026-10-29T22:01:30",
+  "total_score": 5.831628700109436,
+  "num_feasible": 100,
+  "avg_runtime": 0.01892419799230993,
+  "notes": "MIB identical shapes; cluster adjacency; boundary rows/edges; falls back to the plain tiling when the constrained layout is >15% larger"
  }
 ]
