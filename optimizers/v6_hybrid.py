@@ -31,13 +31,13 @@ try:
 except (AttributeError, ImportError):
     from iccad2026_evaluate import FloorplanOptimizer  # noqa: E402
 
-from v3_analytic import AnalyticOptimizer  # noqa: E402
+import v3_analytic as _v3  # noqa: E402  (module import: keep dir() clean)
 
 
 class HybridOptimizer(FloorplanOptimizer):
     def __init__(self, verbose: bool = False):
         super().__init__(verbose)
-        self.rows = AnalyticOptimizer(verbose)
+        self.rows = _v3.AnalyticOptimizer(verbose)
 
     def solve(self, block_count, area_targets, b2b_connectivity, p2b_connectivity,
               pins_pos, constraints, target_positions=None):
@@ -57,8 +57,26 @@ class HybridOptimizer(FloorplanOptimizer):
             quality = 1 + 0.5 * (h / hpwl_base + a_ / area_est)
             return quality * math.exp(2.0 * v)
 
+        va = self._valid(a, block_count)
+        vb = self._valid(b, block_count)
+        if va != vb:
+            return a if va else b
         pa, pb = proxy(a), proxy(b)
         return a if pa <= pb else b
+
+    @staticmethod
+    def _valid(pos, n, eps=1e-6):
+        """Cheap feasibility check: positive sizes and no overlapping pair."""
+        for i in range(n):
+            xi, yi, wi, hi = pos[i]
+            if wi <= 0 or hi <= 0:
+                return False
+            for j in range(i + 1, n):
+                xj, yj, wj, hj = pos[j]
+                if (min(xi + wi, xj + wj) - max(xi, xj) > eps and
+                        min(yi + hi, yj + hj) - max(yi, yj) > eps):
+                    return False
+        return True
 
     # ------------------------------------------------------ constraint check
     @staticmethod

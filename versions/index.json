@@ -38,10 +38,19 @@
  {
   "id": "v6",
   "name": "analytic + portfolio (rows vs treemap)",
-  "date": "2026-11-20T01:07:54",
-  "total_score": 3.894800317434733,
+  "date": "2026-11-20T01:24:03",
+  "total_score": 3.9009290021411815,
   "num_feasible": 100,
-  "avg_runtime": 0.03741420799517073,
-  "notes": "same analytic centres; rows (v3) vs treemap legaliser, chosen by a V-aware cost proxy"
+  "avg_runtime": 0.07810079000424594,
+  "notes": "same analytic centres; rows vs treemap, feasible one preferred, then local-cost proxy"
+ },
+ {
+  "id": "v7",
+  "name": "LSE + constraint springs + spreading (portfolio with quadratic)",
+  "date": "2026-11-20T01:25:38",
+  "total_score": 3.4459749878712795,
+  "num_feasible": 100,
+  "avg_runtime": 0.3247884489980061,
+  "notes": "LSE HPWL + boundary/group springs + centre repulsion; best of {LSE portfolio, quadratic rows} by local cost"
  }
 ]
