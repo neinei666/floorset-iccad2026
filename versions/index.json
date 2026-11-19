@@ -34,5 +34,14 @@
   "num_feasible": 100,
   "avg_runtime": 0.05316409399965778,
   "notes": "quadratic wirelength init + order-preserving row tiling + v2 constraint ordering"
+ },
+ {
+  "id": "v6",
+  "name": "analytic + portfolio (rows vs treemap)",
+  "date": "2026-11-20T01:07:54",
+  "total_score": 3.894800317434733,
+  "num_feasible": 100,
+  "avg_runtime": 0.03741420799517073,
+  "notes": "same analytic centres; rows (v3) vs treemap legaliser, chosen by a V-aware cost proxy"
  }
 ]
