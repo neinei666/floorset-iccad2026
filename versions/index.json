@@ -1,14 +1,5 @@
 [
  {
-  "id": "v1",
-  "name": "row tiling (feasible, no constraints)",
-  "date": "2026-10-29T21:05:55",
-  "total_score": 6.1707231891165115,
-  "num_feasible": 100,
-  "avg_runtime": 0.014698888997081667,
-  "notes": "zero-waste rows next to the preplaced hull; spectral order; fixed dims + preplaced exact; boundary/cluster/MIB ignored"
- },
- {
   "id": "v0",
   "name": "official template (B*-tree SA)",
   "date": "2026-10-29T21:06:05",
@@ -18,12 +9,30 @@
   "notes": "shipped with the repo; ignores fixed/preplaced, 100/100 infeasible"
  },
  {
-  "id": "v2",
-  "name": "constraint rows + dense fallback",
-  "date": "2026-10-29T22:01:30",
-  "total_score": 5.831628700109436,
+  "id": "v1",
+  "name": "row tiling (feasible, no constraints)",
+  "date": "2026-11-20T00:05:04",
+  "total_score": 8.17864253611557,
   "num_feasible": 100,
-  "avg_runtime": 0.01892419799230993,
-  "notes": "MIB identical shapes; cluster adjacency; boundary rows/edges; falls back to the plain tiling when the constrained layout is >15% larger"
+  "avg_runtime": 0.00932603100198321,
+  "notes": "zero-waste rows next to the preplaced hull; spectral order; fixed/preplaced exact; boundary/cluster/MIB ignored"
+ },
+ {
+  "id": "v2",
+  "name": "constraint-aware rows (MIB + cluster + partial boundary)",
+  "date": "2026-11-20T00:05:16",
+  "total_score": 7.720307454635269,
+  "num_feasible": 100,
+  "avg_runtime": 0.01783660699496977,
+  "notes": "v1 geometry + MIB shapes + cluster adjacency + boundary rows/edges; hull-facing side fails"
+ },
+ {
+  "id": "v3",
+  "name": "analytic placement + row legalisation",
+  "date": "2026-11-20T00:05:29",
+  "total_score": 3.8974673741918644,
+  "num_feasible": 100,
+  "avg_runtime": 0.05316409399965778,
+  "notes": "quadratic wirelength init + order-preserving row tiling + v2 constraint ordering"
  }
 ]

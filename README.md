@@ -102,7 +102,7 @@ Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
 |---|---|
 | 官方模板 `optimizer_template.py` | **100/100 不可行**（全 10.0），hpwl gap 90–180%，中位 11 s |
 | 　└ 不可行的直接原因 | 不是重叠（overlaps=0）、也不是面积违规（area_viol=0），而是 **`dimension_violations`**：它的 SA 会 `move_rotate` 任意块，把 fixed 块的宽高转反；而且 B*-tree 从 (0,0) 开始排，preplaced 块的 (x,y) 根本没被钉住 |
-| v1 行铺砌（零浪费 + 谱序 + 锚点旁挂） | 100/100 **可行**，total **6.17**；V_rel 0.76（boundary/grouping/MIB 全没做），area gap +0.23~+1.06 |
+| v1 行铺砌（零浪费 + 谱序 + 锚点旁挂） | 100/100 **可行**，total **8.18**；V_rel 0.76（boundary/grouping/MIB 全没做），area gap +0.23~+1.06 |
 | 零浪费行铺砌（无约束版，离线测） | area gap 中位 **−2.9%**（够用），hpwl gap 中位 **+34.9%** |
 | SP 解码器（Fenwick） | 中位 **0.064 ms**，最大 0.64 ms；无重叠；行铺砌的 SP 可**精确**解回（100/100） |
 | 随机 SP（方块） | 密度 0.36，hpwl gap +229% |
