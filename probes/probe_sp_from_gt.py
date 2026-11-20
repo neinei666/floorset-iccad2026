@@ -3,18 +3,21 @@
 If yes, the 0.40 density of the analytic-derived SP is a property of the chosen
 per-pair relations (they are geometrically wrong for many pairs), not of SP itself.
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 import math
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest
 
-sys.path.insert(0, r"D:\eda_project\work")
+sys.path.insert(0, str(_PROJ / "work"))
 from sp import decode_sp, bbox  # noqa: E402
 
 

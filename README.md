@@ -116,12 +116,47 @@ Total = Σ_{i=21..120} Cost[i] · e^{n_i/12} / Σ e^{n_j/12}
 - Python 3.14.5，`torch 2.14.0+cpu`（**无 GPU**），numpy 2.4.6，shapely 2.1.2
 - 跑评测（务必在可写目录里跑，结果 JSON 写到 cwd）：
   ```powershell
-  cd D:\eda_project\work
+  cd <仓库根目录>
   python ..\FloorSet\iccad2026contest\iccad2026_evaluate.py `
       --evaluate ..\FloorSet\iccad2026contest\optimizer_template.py `
-      --data-path D:\eda_project\FloorSet -o result.json
+      --data-path ..\FloorSet -o result.json
   ```
 - 注意 `lite_dataset.py` 用 `floorset_lite/worker*` 判断训练集是否已下载（已按此命名）。
+
+### 5.1 目录约定（给协作者）
+
+代码里**没有任何绝对路径**，全部由 `__file__` 反推。要求只有一条：
+
+```
+<项目根>/                      ← 随便叫什么
+├─ FloorSet/                  ← 官方仓库，必须与本仓库平级（不纳入本仓库）
+│  ├─ iccad2026contest/       ← 官方 evaluator / loader
+│  ├─ floorset_lite/          ← 训练集（~1M 布局，很大，按需下载）
+│  ├─ LiteTensorDataTest/     ← 100 个验证 case（config_21..120）
+│  ├─ lite_dataset.py 等
+└─ work/                      ← ★ 本仓库
+   ├─ paths? 不需要：`gnn/common.py` 里的 WORK/ROOT 就是这么算的
+   └─ ...
+```
+
+落地步骤：
+
+```powershell
+# 1) 把官方 FloorSet 仓库放在本仓库的**同级**目录
+git clone https://github.com/IntelLabs/FloorSet.git        # 或直接解压
+# 2) 本仓库
+git clone git@github.com:neinei666/floorset-iccad2026.git work
+# 3) 装依赖
+pip install torch numpy shapely
+# 4) 验证（应输出 total 1.7104，100/100 可行）
+cd work
+python run_eval.py --optimizer optimizers/v8_gnn.py --id v8 --name check
+```
+
+- **不需要 GPU**：模型只有 444k 参数，CPU 推理 35 ms/case。
+- **不需要重新训练**：`gnn/ckpt/gnn.pt`（1.7 MB）已入库。
+- 训练数据（`gnn/data/`，2 GB）没入库；要复现训练见 `memory.md §7`。
+- 数据下载由官方 loader 自动触发（首次运行会从 HuggingFace 拉，注意体积）。
 
 ## 6. 已测数据（本机）
 
@@ -193,7 +228,7 @@ work/
 新增一个版本（三步）：
 
 ```powershell
-cd D:\eda_project\work
+cd <仓库根目录>
 python run_eval.py --optimizer optimizers\v2_constraints.py --id v2 --name "constraint-aware" --notes "boundary+cluster+MIB"
 python make_dashboard.py
 git add -A; git commit -m "v2: ..."; git tag v2

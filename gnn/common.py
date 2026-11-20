@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-WORK = Path(__file__).resolve().parent.parent          # D:\eda_project\work
-ROOT = WORK.parent / "FloorSet"                        # D:\eda_project\FloorSet
+WORK = Path(__file__).resolve().parent.parent          # <project>/work
+ROOT = WORK.parent / "FloorSet"                        # <project>/FloorSet
 CONT = ROOT / "iccad2026contest"
 GNN_DIR = Path(__file__).resolve().parent
 DATA_DIR = GNN_DIR / "data"

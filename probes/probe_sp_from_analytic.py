@@ -8,18 +8,21 @@ Then
     Gamma- = topological order of (left edges) + (reversed below edges)
 Decode with the Fenwick decoder and compare with the analytic centres.
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 import math
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest
 
-sys.path.insert(0, r"D:\eda_project\work")
+sys.path.insert(0, str(_PROJ / "work"))
 from sp import decode_sp, bbox  # noqa: E402
 
 

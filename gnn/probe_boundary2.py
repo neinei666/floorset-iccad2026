@@ -9,9 +9,12 @@ sequence pair, once decoded freely and once legalised into rows.
 
 Usage:  python work/gnn/probe_boundary2.py
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import sys
 
-sys.path.insert(0, r"D:\eda_project\work\gnn")
+sys.path.insert(0, str(_PROJ / "work" / "gnn"))
 from collections import Counter
 
 import numpy as np

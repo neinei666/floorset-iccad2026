@@ -1,8 +1,10 @@
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os, sys, glob
 import numpy as np
 import torch
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 
 

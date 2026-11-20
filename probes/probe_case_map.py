@@ -1,5 +1,7 @@
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 ﻿import sys, os
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "iccad2026contest"))
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

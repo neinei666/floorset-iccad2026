@@ -1,10 +1,13 @@
 """Are preplaced blocks on the ground-truth bounding-box boundary?"""
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

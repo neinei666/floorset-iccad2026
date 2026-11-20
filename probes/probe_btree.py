@@ -1,9 +1,12 @@
 """Check whether the provided B*-tree decodes back to the provided fp layout (w,h,x,y)."""
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import glob
 import numpy as np
 import torch
 
-f = sorted(glob.glob(r"D:\eda_project\FloorSet\LiteTensorData\worker_0\layouts*.th"))[0]
+f = sorted(glob.glob(str(_PROJ / "FloorSet" / "LiteTensorData" / "worker_0" / "layouts*.th")))[0]
 d = torch.load(f)
 tree = d[4][0].numpy().astype(int)
 fp = d[5][0].numpy().astype(float)

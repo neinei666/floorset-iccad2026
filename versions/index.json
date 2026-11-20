@@ -56,10 +56,10 @@
  {
   "id": "v8",
   "name": "v8 relation GNN + SP + row fill",
-  "date": "2026-11-20T21:30:35",
+  "date": "2026-11-20T23:35:05",
   "total_score": 1.710423003028632,
   "num_feasible": 100,
-  "avg_runtime": 0.035230476000579075,
-  "notes": "Stage 2: GNN predicts pairwise left/below relations; SP rebuilt (Borda + boundary re-insertion); row-fill legalisation with pinned-obstacle skip. MIB members kept out of the edge pools so the row split can give them a shared shape. oracle SP = 1.758."
+  "avg_runtime": 0.03509754800470546,
+  "notes": "Stage 2: GNN predicts pairwise left/below relations; SP rebuilt (Borda + boundary re-insertion); row-fill legalisation with pinned-obstacle skip. All paths repo-relative."
  }
 ]

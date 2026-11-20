@@ -202,7 +202,7 @@ i 在 j 下面  ⇔  y_i + h_i ≤ y_j  且  x 区间重叠
 ## 7. 复现
 
 ```powershell
-cd D:\eda_project
+cd ..
 
 # 造数据（13 片，跨 worker 采样）+ 训练
 python work\gnn\build_dataset.py --start 0 --count 2000 --out data/train --shard 2000

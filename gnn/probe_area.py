@@ -1,7 +1,10 @@
 """Where does the remaining area gap come from: pins, fixed-shape rows, or rows?"""
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import sys
 
-sys.path.insert(0, r"D:\eda_project\work\gnn")
+sys.path.insert(0, str(_PROJ / "work" / "gnn"))
 import numpy as np
 import common as C
 import place as PL

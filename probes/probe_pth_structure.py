@@ -1,6 +1,8 @@
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 ﻿import torch, os, glob
-f = r"D:\eda_project\FloorSet\LiteTensorDataTest\config_21\litedata_1.pth"
-l = r"D:\eda_project\FloorSet\LiteTensorDataTest\config_21\litelabel_1.pth"
+f = str(_PROJ / "FloorSet" / "LiteTensorDataTest" / "config_21" / "litedata_1.pth")
+l = str(_PROJ / "FloorSet" / "LiteTensorDataTest" / "config_21" / "litelabel_1.pth")
 print("input file size KB:", round(os.path.getsize(f)/1024))
 print("label file size KB:", round(os.path.getsize(l)/1024))
 d = torch.load(f)
@@ -15,5 +17,5 @@ for k, t in enumerate(lab[0]):
 print("metrics:", [round(float(x),3) for x in lab[0][0]])
 print("polygon[0] head:", lab[0][1][0][:4].tolist())
 print()
-print("config dirs:", len(glob.glob(r"D:\eda_project\FloorSet\LiteTensorDataTest\config_*")))
-print("files per dir:", len(glob.glob(r"D:\eda_project\FloorSet\LiteTensorDataTest\config_21\*")))
+print("config dirs:", len(glob.glob(str(_PROJ / "FloorSet" / "LiteTensorDataTest" / "config_*"))))
+print("files per dir:", len(glob.glob(str(_PROJ / "FloorSet" / "LiteTensorDataTest" / "config_21" / "*"))))

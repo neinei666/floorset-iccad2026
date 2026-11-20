@@ -1,11 +1,14 @@
 """Sweep the only knob of v3 (rows_per_side) over the 100 validation cases."""
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import sys
 import os
 import math
 
 import torch
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "iccad2026contest"))
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
@@ -15,7 +18,7 @@ from iccad2026_evaluate import (ContestEvaluator, evaluate_solution,
 import importlib.util
 
 spec = importlib.util.spec_from_file_location(
-    "v3", r"D:\eda_project\work\optimizers\v3_analytic.py")
+    "v3", str(_PROJ / "work" / "optimizers" / "v3_analytic.py"))
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 

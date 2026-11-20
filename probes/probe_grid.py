@@ -1,8 +1,10 @@
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 ﻿"""Verify the "grid + merge" hypothesis: in such a layout all block edges lie on a
 small set of x and y coordinates (the grid lines)."""
 import os, sys
 import numpy as np
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "iccad2026contest"))
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

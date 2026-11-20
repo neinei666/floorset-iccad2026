@@ -1,8 +1,10 @@
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import glob
 import numpy as np
 import torch
 
-files = sorted(glob.glob(r"D:\eda_project\FloorSet\LiteTensorData\worker_0\layouts*.th"))
+files = sorted(glob.glob(str(_PROJ / "FloorSet" / "LiteTensorData" / "worker_0" / "layouts*.th")))
 d = torch.load(files[0])
 
 

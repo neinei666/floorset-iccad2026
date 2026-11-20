@@ -5,6 +5,9 @@ Answers:
   2. packing density / HPWL gap for random SP and spectral SP
   3. how much room is there for SA to climb
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 import time
@@ -13,7 +16,7 @@ import random
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest
@@ -202,7 +205,7 @@ def main():
     print("  density : med %.3f" % st.median(col("rand_dens")))
     print("  hpwl gap: med %+.3f" % st.median(col("rand_gap")))
 
-    with open(r"D:\eda_project\work\sp_bench.csv", "w") as f:
+    with open(str(_PROJ / "work" / "sp_bench.csv"), "w") as f:
         f.write("idx,n,spec_density,spec_hpwl_gap,spec_bbox_ratio,rand_density,rand_hpwl_gap\n")
         for r in rows:
             f.write("%d,%d,%.4f,%.4f,%.4f,%.4f,%.4f\n" % (

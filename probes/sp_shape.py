@@ -4,12 +4,15 @@ Shapes are free in this contest (only w*h must equal the area target), so the
 question is whether SP + shape coordinate-descent can close the density gap that
 square blocks leave behind.
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 import math
 import time
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

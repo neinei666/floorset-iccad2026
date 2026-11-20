@@ -1,10 +1,13 @@
 """Bucket a saved inference run by block count and report the cost decomposition."""
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import json
 import sys
 
 import numpy as np
 
-path = sys.argv[1] if len(sys.argv) > 1 else r"D:\eda_project\work\gnn\oracle_rows.json"
+path = sys.argv[1] if len(sys.argv) > 1 else str(_PROJ / "work" / "gnn" / "oracle_rows.json")
 d = json.load(open(path))
 cs = [c for c in d["cases"] if "cost" in c]
 print(path, " total", round(d["total"], 4), " feasible", sum(c["feasible"] for c in cs), "/", len(cs))

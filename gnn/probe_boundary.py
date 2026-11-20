@@ -1,8 +1,11 @@
 """Which boundary bits actually fail in the Stage-2 layouts?"""
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import sys
 from collections import Counter
 
-sys.path.insert(0, r"D:\eda_project\work\gnn")
+sys.path.insert(0, str(_PROJ / "work" / "gnn"))
 import numpy as np
 import torch
 import common as C

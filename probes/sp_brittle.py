@@ -2,6 +2,9 @@
 random moves; see how fast density collapses. Also test 'same-row swaps' which
 should preserve density.
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 import math
@@ -9,7 +12,7 @@ import random
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

@@ -20,7 +20,10 @@ Fenwick tree -> O(n log n) instead of the textbook O(n^2).
 
 Measured on this machine (n = 21..120): median 0.064 ms, max 0.64 ms per decode.
 """
+
 from __future__ import annotations
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[1]
 
 import math
 
@@ -146,7 +149,7 @@ if __name__ == "__main__":
     import sys
     import time
 
-    root = r"D:\eda_project\FloorSet"
+    root = str(_PROJ / "FloorSet")
     sys.path.insert(0, root)
     os.chdir(os.path.join(root, "iccad2026contest"))
     from litetestLoader import FloorplanDatasetLiteTest

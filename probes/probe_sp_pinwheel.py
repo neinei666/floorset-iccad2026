@@ -1,5 +1,7 @@
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 ﻿import sys
-sys.path.insert(0, r"D:\eda_project\work")
+sys.path.insert(0, str(_PROJ / "work"))
 from sp import decode_sp, bbox
 
 # pinwheel: A top-left, B top-right, C bottom-right, D bottom-left (4 unit blocks)

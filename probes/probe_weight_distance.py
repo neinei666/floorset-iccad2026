@@ -4,12 +4,15 @@ function of the ground-truth distance (closer blocks get heavier nets).
 If true, weighted HPWL is essentially a distance-reconstruction objective, and a
 quadratic/analytical placement should recover a good geometry.
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

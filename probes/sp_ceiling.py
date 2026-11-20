@@ -4,13 +4,16 @@ If the decoder is correct, the decoded layout should reproduce the row tiling
 (density ~1.0). This separates "SP cannot be dense" from "search cannot find a
 dense SP".
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import os
 import sys
 import math
 
 import numpy as np
 
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT)
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from litetestLoader import FloorplanDatasetLiteTest

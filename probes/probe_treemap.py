@@ -3,14 +3,17 @@
   (b) kd-tree treemap driven by the analytic coordinates
 Both are zero-waste for soft blocks.
 """
+
+from pathlib import Path as _Path
+_PROJ = _Path(__file__).resolve().parents[2]
 import sys, os, math
 import torch
-ROOT = r"D:\eda_project\FloorSet"
+ROOT = str(_PROJ / "FloorSet")
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "iccad2026contest"))
 os.chdir(os.path.join(ROOT, "iccad2026contest"))
 from iccad2026_evaluate import ContestEvaluator, evaluate_solution, calculate_hpwl_b2b, calculate_hpwl_p2b, calculate_bbox_area
 import importlib.util
-spec = importlib.util.spec_from_file_location("v3", r"D:\eda_project\work\optimizers\v3_analytic.py")
+spec = importlib.util.spec_from_file_location("v3", str(_PROJ / "work" / "optimizers" / "v3_analytic.py"))
 mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 
 
