@@ -43,7 +43,7 @@ RATIOS = [0.40, 0.55, 0.70, 0.85, 1.00, 1.20, 1.45, 1.80, 2.30]
 
 
 def shape_descent(gp, gm, area, locked, wl, hl, bnet, pnet, wsum, A_est,
-                  lam=3.0, sweeps=4):
+                  lam=3.0, sweeps=4, ratios=None):
     """Coordinate descent on per-block aspect ratios, area preserved exactly."""
     n = len(area)
     base = np.sqrt(np.maximum(area, 1e-9))
@@ -69,7 +69,7 @@ def shape_descent(gp, gm, area, locked, wl, hl, bnet, pnet, wsum, A_est,
                 continue
             cur = r[i]
             bestJ, bestR = J, cur
-            for rr in RATIOS:
+            for rr in (ratios or RATIOS):
                 if abs(rr - cur) < 1e-9:
                     continue
                 w2 = w.copy(); h2 = h.copy()

@@ -264,9 +264,19 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
     # a left/right block only touches its edge when it is the first / last block
     # of a row, so each row takes at most one of each -> give them their own pool
     anchor = set(bottom) | set(top)
-    left_pool = [i for i in free if (bnd[i] & BND_LEFT) and i not in anchor]
+    # MIB members must share a shape, which a row gives for free (equal areas) --
+    # so keeping them out of the edge pools (and thus inside the row split) is
+    # worth more than the single boundary bit they give up.
+    mib_keep = set()
+    for g in set(mib.tolist()):
+        if g > 0:
+            mem = [i for i in range(n) if mib[i] == g]
+            if len(mem) > 1:
+                mib_keep |= set(mem)
+    left_pool = [i for i in free if (bnd[i] & BND_LEFT) and i not in anchor
+                 and i not in mib_keep]
     right_pool = [i for i in free if (bnd[i] & BND_RIGHT) and not (bnd[i] & BND_LEFT)
-                  and i not in anchor]
+                  and i not in anchor and i not in mib_keep]
     used = set(bottom) | set(top) | set(left_pool) | set(right_pool)
     mid = [i for i in free if i not in used]
     mid = _unit_order(mid, y0, clu, mib)
