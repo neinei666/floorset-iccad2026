@@ -49,6 +49,16 @@ TEMPLATE = r"""<!doctype html>
   .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:1px; }
   footer { color:var(--muted); font-size:11.5px; padding:0 32px 40px; max-width:1180px; }
   code { background:#f1f2f4; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .fx { font-size:15px; line-height:1.9; font-family:"Cambria Math","Times New Roman",serif; }
+  .fx .big { font-size:17px; }
+  .fx .op { color:var(--muted); margin:0 4px; }
+  .fx .muted { color:var(--muted); font-size:12.5px; font-family:inherit; }
+  h3 { font-size:13px; font-weight:600; margin:18px 0 6px; }
+  table.ft { margin-bottom:4px; }
+  table.ft th, table.ft td { text-align:left; vertical-align:top; }
+  table.ft td:nth-child(1) { white-space:nowrap; font-weight:600; }
+  table.ft td:nth-child(2) { font-family:"Cambria Math","Consolas",monospace; font-size:12px; }
+  table.ft td:nth-child(3) { color:#40454c; }
 </style>
 </head>
 <body>
@@ -57,6 +67,72 @@ TEMPLATE = r"""<!doctype html>
   <div class="sub" id="sub"></div>
 </header>
 <main>
+  <section id="formula">
+    <h2>评分公式</h2>
+    <div class="hint">每个 test case 独立算一个 <code>cost</code>，最后按块数加权平均。所有本地数字都把 RuntimeFactor 钉成 1.0。</div>
+    <div class="panel">
+      <div class="fx">
+        cost<sub>c</sub> =
+        <span class="big">(1 + α·(ΔHPWL + ΔArea))</span>
+        <span class="op">×</span>
+        <span class="big">exp(β·V<sub>rel</sub>)</span>
+        <span class="op">×</span>
+        <span class="big">max(0.7, R<sup>γ</sup>)</span>
+      </div>
+      <div class="fx" style="margin-top:6px">
+        cost<sub>c</sub> = M = 10 &nbsp;&nbsp;<span class="muted">（只要有任何一个硬约束被违反 → 直接判 10 分）</span>
+      </div>
+      <div class="fx" style="margin-top:14px">
+        总评分 = <span class="big">Σ<sub>c</sub> cost<sub>c</sub> · exp(n<sub>c</sub>/12)</span>
+        &nbsp;/&nbsp; <span class="big">Σ<sub>c</sub> exp(n<sub>c</sub>/12)</span>
+      </div>
+
+      <h3>系数</h3>
+      <table class="ft">
+        <thead><tr><th>符号</th><th>值</th><th>含义 / 为什么是这个值</th></tr></thead>
+        <tbody>
+          <tr><td>α</td><td>0.5</td><td>质量项的权重。<b>ΔHPWL 或 ΔArea 每恶化 1%（相对 GT），cost 只涨 0.5%</b>，所以两个 gap 要一起看；单看一个会误判。</td></tr>
+          <tr><td>β</td><td>2.0</td><td>软约束的惩罚指数。<b>V_rel = 0.35 就已经把 cost 乘了 e<sup>0.7</sup> ≈ 2.01</b>，是单项里最狠的。这就是为什么 V 从 0.34 降到 0.17 比 HPWL 优化更值钱。</td></tr>
+          <tr><td>γ</td><td>0.3</td><td>运行时间的次线性指数（跑了 10 倍慢只乘 2 倍）。</td></tr>
+          <tr><td>M</td><td>10.0</td><td>不可行罚分，且可行解被压在 9.999999 以下 —— 任何可行解都严格优于不可行。</td></tr>
+          <tr><td>exp(n/12)</td><td>—</td><td>按块数的加权。<b>n=112 的 case 权重 ≈ 11000，n=21 的只有 6</b>，所以 20 个大 case 就占了总分约 80%。优化必须盯大 case。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>各项怎么算</h3>
+      <table class="ft">
+        <thead><tr><th>符号</th><th>定义</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td>ΔHPWL</td><td>(HPWL − HPWL<sub>GT</sub>) / HPWL<sub>GT</sub></td><td>基线就是 GT 自己的线长，所以<b>不可能为负</b>；负值被 clamp 成 0，"比 GT 好"不给分。</td></tr>
+          <tr><td>HPWL</td><td>Σ<sub>b2b</sub> w<sub>ij</sub>(|Δc<sub>x</sub>|+|Δc<sub>y</sub>|) + Σ<sub>p2b</sub> w<sub>ip</sub>(|c<sub>ix</sub>−x<sub>p</sub>|+|c<sub>iy</sub>−y<sub>p</sub>|)</td><td>块用<b>中心</b>，引脚用自身坐标；权重 w 全都来自输入。</td></tr>
+          <tr><td>ΔArea</td><td>(bbox − bbox<sub>GT</sub>) / bbox<sub>GT</sub></td><td>bbox = (max(x+w) − min x)·(max(y+h) − min y)，即<b>外包矩形的面积</b>，不是块面积之和。同样 clamp 到 ≥0。</td></tr>
+          <tr><td>V<sub>rel</sub></td><td>(V<sub>boundary</sub> + V<sub>grouping</sub> + V<sub>MIB</sub>) / N<sub>soft</sub></td><td>归一化到 [0,1]，见下。</td></tr>
+          <tr><td>N<sub>soft</sub></td><td>n<sub>boundary</sub> + Σ<sub>group</sub>(|G|−1) + Σ<sub>mib</sub>(|M|−1)</td><td>每组的最坏违约数。fixed / preplaced <b>不</b>计入（它们是硬约束）。</td></tr>
+          <tr><td>R</td><td>本方案运行时间 / 该 case 全体提交的中位运行时间</td><td>本地评测没有跨提交中位，所以统一取 R = 1.0。排行榜上越快越占便宜，但有 0.7 的地板。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>三类软约束</h3>
+      <table class="ft">
+        <thead><tr><th>约束</th><th>违反的判定</th><th>性质</th></tr></thead>
+        <tbody>
+          <tr><td>boundary</td><td>块必须与指定边<b>相交</b>。code 的位：1=左 2=右 4=上 8=下，5/6/9/10 是四个角（要求两条边）</td><td>纯位置性质，在序列对里有精确的排序等价（见 docs/08 §4.2）</td></tr>
+          <tr><td>grouping</td><td>同 cluster 的块并集必须是<b>单连通多边形</b>（`unary_union` 不能是多块）</td><td>要求成员相邻贴边，是<b>邻接</b>性质</td></tr>
+          <tr><td>MIB</td><td>同组块必须<b>形状完全相同</b>(w,h)</td><td>只和尺寸有关，和位置无关</td></tr>
+        </tbody>
+      </table>
+
+      <h3>三个硬约束（违反 = 直接 10 分）</h3>
+      <table class="ft">
+        <thead><tr><th>约束</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td>无重叠</td><td>任意两块交集面积 &gt; 1e-6 就算违规（贴边不算）</td></tr>
+          <tr><td>面积容差</td><td>软块 |w·h − a| / a ≤ 1%。fixed / preplaced 不查这条（它们查下面的精确尺寸）</td></tr>
+          <tr><td>固定尺寸 / 预放置</td><td>fixed-shape：(w,h) 与输入一致（1e-4）；preplaced：(x,y,w,h) <b>全部</b>与输入一致</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
   <section>
     <h2>版本</h2>
     <div class="hint">点卡片切换「当前版本」；下面的散点图 / 违约图跟着当前版本走。</div>
