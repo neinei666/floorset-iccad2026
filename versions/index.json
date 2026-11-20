@@ -55,11 +55,11 @@
  },
  {
   "id": "v8",
-  "name": "relation GNN + sequence pair + row fill",
-  "date": "2026-11-20T18:24:25",
-  "total_score": 2.4360226638873566,
+  "name": "v8 relation GNN + SP + row fill",
+  "date": "2026-11-20T18:32:49",
+  "total_score": 1.7140682409651533,
   "num_feasible": 100,
-  "avg_runtime": 0.04843631900381297,
-  "notes": "Stage 2: GNN predicts pairwise left/below relations, SP rebuilt with boundary hard-order, row-fill legalisation with pinned obstacles"
+  "avg_runtime": 0.05702284900587983,
+  "notes": "Stage 2: GNN predicts pairwise left/below relations from pins+connectivity, SP rebuilt (Borda + exact boundary re-insertion on Gamma-), row-fill legalisation with pinned-obstacle skip (no hull). ablation: oracle SP 1.744, no-boundary-repair, no-cluster-grouping"
  }
 ]

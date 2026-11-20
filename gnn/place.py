@@ -36,7 +36,7 @@ from sp import decode_sp
 BND_LEFT, BND_RIGHT, BND_TOP, BND_BOTTOM = 1, 2, 4, 8
 
 
-def _balanced(order, area, nrows):
+def _balanced(order, area, nrows, sep=None):
     n = len(order)
     if n == 0:
         return []
@@ -52,10 +52,41 @@ def _balanced(order, area, nrows):
         idx = prev + 1
         while idx < n - (nrows - k) and cum[idx - 1] < target:
             idx += 1
+        if sep is not None:
+            # never cut through a cluster / MIB unit: snap to the nearest gap
+            best, bestd = idx, 10 ** 9
+            for d in range(0, max(6, n // 6)):
+                for cand in (idx - d, idx + d):
+                    if prev < cand < n - (nrows - k) and sep[cand - 1] and d < bestd:
+                        best, bestd = cand, d
+            idx = best
         bounds.append(idx)
         prev = idx
     bounds.append(n)
     return [order[bounds[k]:bounds[k + 1]] for k in range(nrows)]
+
+
+def _unit_order(mid, y0, clu, mib):
+    """Order blocks for the row split, keeping cluster / MIB mates contiguous.
+
+    A grouping constraint is satisfied when the union of the group's rectangles
+    is a single connected polygon, so the members have to end up adjacent --
+    both in the order (so the row split keeps them together) and inside the row.
+    """
+    units, seen = [], {}
+    for i in mid:
+        g = clu[i] if clu[i] > 0 else (-mib[i] if mib[i] > 0 else 0)
+        key = ("c", g) if g > 0 else ("m", -g) if g < 0 else ("s", i)
+        if key in seen:
+            seen[key][1].append(i)
+        else:
+            u = [0.0, [i]]
+            seen[key] = u
+            units.append(u)
+    for u in units:
+        u[0] = float(np.mean([y0[j] for j in u[1]]))
+    units.sort(key=lambda u: u[0])
+    return [j for u in units for j in u[1]]
 
 
 def _row_order(members, x0, bnd, clu, mib):
@@ -69,16 +100,35 @@ def _row_order(members, x0, bnd, clu, mib):
     return left + rest + right
 
 
-def _heights(rows, area, ws, hs, fixed, W):
-    out = []
-    for g in rows:
-        fw = sum(ws[i] for i in g if fixed[i])
-        fa = sum(area[i] for i in g if not fixed[i])
-        fh = max([hs[i] for i in g if fixed[i]] or [0.0])
-        room = W - fw
-        hr = max(fh, fa / room) if (fa > 0 and room > 1e-6) else max(fh, 1e-6)
-        out.append(max(hr, 1e-6))
-    return out
+def _heights(rows, area, ws, hs, fixed, W, pre_rng=None):
+    """Row heights so that every row exactly spans the canvas.
+
+    A pinned block inside the canvas makes the row skip that x-interval, so the
+    row must save the same width elsewhere -- otherwise the row grows past the
+    canvas and the bounding box (i.e. the area score) blows up.  The bands and
+    the blocked widths are mutually dependent, so two passes are used.
+    """
+    hrs = [1e-6] * len(rows)
+    for _ in range(2):
+        y = 0.0
+        out = []
+        for k, g in enumerate(rows):
+            fw = sum(ws[i] for i in g if fixed[i])
+            fa = sum(area[i] for i in g if not fixed[i])
+            fh = max([hs[i] for i in g if fixed[i]] or [0.0])
+            blk = 0.0
+            if pre_rng:
+                ya, yb = y, y + (hrs[k] if k < len(hrs) else 0.0)
+                for (q0, q1, p0, p1) in pre_rng:
+                    if q0 < yb - 1e-9 and q1 > ya + 1e-9:
+                        blk += max(0.0, min(p1, W) - p0)
+            room = W - fw - blk
+            hr = max(fh, fa / room) if (fa > 0 and room > 1e-6) else max(fh, 1e-6)
+            hr = max(hr, 1e-6)
+            out.append(hr)
+            y += hr
+        hrs = out
+    return hrs
 
 
 def _emit(rows, row_h, area, ws, hs, fixed, bnd, pre_idx, pre_xy, wl, hl):
@@ -205,24 +255,58 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None,
 
     bottom = [i for i in free if bnd[i] & BND_BOTTOM]
     top = [i for i in free if (bnd[i] & BND_TOP) and not (bnd[i] & BND_BOTTOM)]
-    used = set(bottom) | set(top)
+    # a left/right block only touches its edge when it is the first / last block
+    # of a row, so each row takes at most one of each -> give them their own pool
+    anchor = set(bottom) | set(top)
+    left_pool = [i for i in free if (bnd[i] & BND_LEFT) and i not in anchor]
+    right_pool = [i for i in free if (bnd[i] & BND_RIGHT) and not (bnd[i] & BND_LEFT)
+                  and i not in anchor]
+    used = set(bottom) | set(top) | set(left_pool) | set(right_pool)
     mid = [i for i in free if i not in used]
-    mid.sort(key=lambda i: (y0[i], x0[i]))
+    mid = _unit_order(mid, y0, clu, mib)
+    grp = [("c", int(clu[i])) if clu[i] > 0 else
+           (("m", int(mib[i])) if mib[i] > 0 else ("s", int(i))) for i in mid]
+    sep = np.ones(max(1, len(mid) - 1), dtype=bool)
+    for k in range(len(mid) - 1):
+        sep[k] = grp[k] != grp[k + 1]
     if nrows is None:
         nrows = max(2, int(round(math.sqrt(len(free)))))
+    nrows = max(nrows, 2, len(left_pool), len(right_pool))
+
+    pre_rng = [(float(pre_xy[i][1]), float(pre_xy[i][1] + hl[i]),
+                float(pre_xy[i][0]), float(pre_xy[i][0] + wl[i])) for i in pre_idx]
+
+    def _assemble(nr):
+        nmid = max(1, nr - (1 if bottom else 0) - (1 if top else 0))
+        rows = ([list(bottom)] if bottom else []) + \
+               [list(c) for c in _balanced(mid, area, nmid, sep) if c] + \
+               ([list(top)] if top else [])
+        if not rows:
+            return None
+        has_l = [any(bnd[i] & BND_LEFT for i in g) for g in rows]
+        has_r = [any(bnd[i] & BND_RIGHT for i in g) for g in rows]
+        rowmy = [float(np.mean([y0[i] for i in g])) for g in rows]
+        for pool, flags in ((left_pool, has_l), (right_pool, has_r)):
+            for i in sorted(pool, key=lambda k: y0[k]):
+                cand = [r for r in range(len(rows)) if not flags[r]] or \
+                       list(range(len(rows)))
+                r = min(cand, key=lambda r: abs(rowmy[r] - y0[i]))
+                flags[r] = True
+                rows[r].append(i)
+                rowmy[r] = float(np.mean([y0[k] for k in rows[r]]))
+        rows = [g for g in rows if g]
+        return [_row_order(g, x0, bnd, clu, mib) for g in rows]
 
     # ---- search (row count, canvas width) by the emitted bounding box -----
     best = None
-    for nr in (max(1, nrows - 1), nrows, nrows + 1):
-        nmid = max(1, nr - (1 if bottom else 0) - (1 if top else 0))
-        rows = ([bottom] if bottom else []) + \
-               [c for c in _balanced(mid, area, nmid) if c] + \
-               ([top] if top else [])
-        if not rows:
+    for nr in (nrows - 1, nrows, nrows + 1):
+        if nr < max(2, len(left_pool), len(right_pool)):
             continue
-        rows = [_row_order(r, x0, bnd, clu, mib) for r in rows]
+        rows = _assemble(nr)
+        if rows is None:
+            continue
         for W in np.linspace(0.6, 1.7, 23) * W0:
-            hrs = _heights(rows, area, ws, hs, fixed, W)
+            hrs = _heights(rows, area, ws, hs, fixed, W, pre_rng)
             X, Y, WD, HT, Hf = _emit(rows, hrs, area, ws, hs, fixed, bnd,
                                      pre_idx, pre_xy, wl, hl)
             x1 = float((X + WD).max())
