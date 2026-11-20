@@ -204,8 +204,8 @@ def _hpwl(X, Y, WD, HT, b, p):
     return tot
 
 
-def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None,
-          b2b=None, p2b=None, pins=None, lam=1.5):
+def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
+          b2b=None, p2b=None, pins=None, lam=3.0):
     """Build legal positions for one case.
 
     `area`    (n,) area targets
@@ -252,6 +252,12 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None,
     bnet, pnet = _prep_net(b2b, p2b, pins)
     wsum = float(np.asarray(b2b)[:, 2].sum()) if (b2b is not None and len(b2b)) else 0.0
     wsum = max(wsum, 1e-9)
+    if xorder and gm is not None:
+        xkey = np.empty(n, dtype=float)
+        for k, b in enumerate(gm):
+            xkey[b] = k
+    else:
+        xkey = x0
 
     bottom = [i for i in free if bnd[i] & BND_BOTTOM]
     top = [i for i in free if (bnd[i] & BND_TOP) and not (bnd[i] & BND_BOTTOM)]
@@ -295,17 +301,17 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None,
                 rows[r].append(i)
                 rowmy[r] = float(np.mean([y0[k] for k in rows[r]]))
         rows = [g for g in rows if g]
-        return [_row_order(g, x0, bnd, clu, mib) for g in rows]
+        return [_row_order(g, xkey, bnd, clu, mib) for g in rows]
 
     # ---- search (row count, canvas width) by the emitted bounding box -----
     best = None
-    for nr in (nrows - 1, nrows, nrows + 1):
+    for nr in (nrows - 2, nrows - 1, nrows, nrows + 1, nrows + 2):
         if nr < max(2, len(left_pool), len(right_pool)):
             continue
         rows = _assemble(nr)
         if rows is None:
             continue
-        for W in np.linspace(0.6, 1.7, 23) * W0:
+        for W in np.linspace(0.55, 1.85, 27) * W0:
             hrs = _heights(rows, area, ws, hs, fixed, W, pre_rng)
             X, Y, WD, HT, Hf = _emit(rows, hrs, area, ws, hs, fixed, bnd,
                                      pre_idx, pre_xy, wl, hl)

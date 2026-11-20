@@ -71,7 +71,8 @@ def main():
     ap.add_argument("--cases", type=int, default=100)
     ap.add_argument("--dens", type=float, default=0.96)
     ap.add_argument("--boundary-repair", type=int, default=1)
-    ap.add_argument("--lam", type=float, default=1.5)
+    ap.add_argument("--lam", type=float, default=3.0)
+    ap.add_argument("--xorder", type=int, default=0)
     ap.add_argument("--place", default="rows", choices=["rows", "decode"])
     ap.add_argument("--save", default="")
     args = ap.parse_args()
@@ -126,7 +127,7 @@ def main():
 
         # ---- layout -------------------------------------------------------
         if args.place == "rows":
-            pos = PL.place(gp, gm, area, consnp, wl, hl, pre_xy, dens=args.dens, b2b=b2b, p2b=p2b, pins=pins, lam=args.lam)
+            pos = PL.place(gp, gm, area, consnp, wl, hl, pre_xy, dens=args.dens, b2b=b2b, p2b=p2b, pins=pins, lam=args.lam, xorder=args.xorder)
         else:
             ws = np.sqrt(area); hs = ws.copy()
             for i in range(n):

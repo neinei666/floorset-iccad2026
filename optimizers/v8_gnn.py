@@ -74,7 +74,7 @@ def predict_pair_probs(net, area, b2b, p2b, pins, cons):
 
 
 class GNNOptimizer(FloorplanOptimizer):
-    def __init__(self, verbose=False, dens=0.96, lam=1.0, boundary_repair=True):
+    def __init__(self, verbose=False, dens=0.96, lam=3.0, boundary_repair=True):
         super().__init__(verbose)
         self.dens = dens
         self.lam = lam
