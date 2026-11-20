@@ -10,56 +10,56 @@
  },
  {
   "id": "v1",
-  "name": "row tiling (feasible, no constraints)",
-  "date": "2026-11-20T00:05:04",
-  "total_score": 8.17864253611557,
+  "name": "row tiling",
+  "date": "2026-11-20T19:19:12",
+  "total_score": 8.304636390267662,
   "num_feasible": 100,
-  "avg_runtime": 0.00932603100198321,
-  "notes": "zero-waste rows next to the preplaced hull; spectral order; fixed/preplaced exact; boundary/cluster/MIB ignored"
+  "avg_runtime": 0.010556815007003024,
+  "notes": "rescored with RuntimeFactor pinned to 1.0"
  },
  {
   "id": "v2",
-  "name": "constraint-aware rows (MIB + cluster + partial boundary)",
-  "date": "2026-11-20T00:05:16",
-  "total_score": 7.720307454635269,
+  "name": "constraint-aware rows",
+  "date": "2026-11-20T19:19:25",
+  "total_score": 7.725756721692493,
   "num_feasible": 100,
-  "avg_runtime": 0.01783660699496977,
-  "notes": "v1 geometry + MIB shapes + cluster adjacency + boundary rows/edges; hull-facing side fails"
+  "avg_runtime": 0.018799543001223357,
+  "notes": "rescored with RuntimeFactor pinned to 1.0"
  },
  {
   "id": "v3",
-  "name": "analytic placement + row legalisation",
-  "date": "2026-11-20T00:05:29",
-  "total_score": 3.8974673741918644,
+  "name": "analytic + rows",
+  "date": "2026-11-20T19:19:38",
+  "total_score": 3.9009850302827322,
   "num_feasible": 100,
-  "avg_runtime": 0.05316409399965778,
-  "notes": "quadratic wirelength init + order-preserving row tiling + v2 constraint ordering"
+  "avg_runtime": 0.039483837003353985,
+  "notes": "rescored with RuntimeFactor pinned to 1.0"
  },
  {
   "id": "v6",
-  "name": "analytic + portfolio (rows vs treemap)",
-  "date": "2026-11-20T01:24:03",
-  "total_score": 3.9009290021411815,
+  "name": "analytic portfolio",
+  "date": "2026-11-20T19:19:54",
+  "total_score": 3.9009850302827322,
   "num_feasible": 100,
-  "avg_runtime": 0.07810079000424594,
-  "notes": "same analytic centres; rows vs treemap, feasible one preferred, then local-cost proxy"
+  "avg_runtime": 0.09084849299513735,
+  "notes": "rescored with RuntimeFactor pinned to 1.0"
  },
  {
   "id": "v7",
-  "name": "LSE + constraint springs + spreading (portfolio with quadratic)",
-  "date": "2026-11-20T01:25:38",
+  "name": "LSE + springs + spreading",
+  "date": "2026-11-20T19:20:35",
   "total_score": 3.4459749878712795,
   "num_feasible": 100,
-  "avg_runtime": 0.3247884489980061,
-  "notes": "LSE HPWL + boundary/group springs + centre repulsion; best of {LSE portfolio, quadratic rows} by local cost"
+  "avg_runtime": 0.33096739900647665,
+  "notes": "rescored with RuntimeFactor pinned to 1.0"
  },
  {
   "id": "v8",
   "name": "v8 relation GNN + SP + row fill",
-  "date": "2026-11-20T19:02:53",
-  "total_score": 1.6744262355702142,
+  "date": "2026-11-20T19:20:53",
+  "total_score": 1.7137892816794986,
   "num_feasible": 100,
-  "avg_runtime": 0.06676118200761266,
-  "notes": "Stage 2: GNN predicts pairwise left/below relations from pins+connectivity, SP rebuilt (Borda + exact boundary re-insertion on Gamma-), row-fill legalisation with pinned-obstacle skip (no hull). oracle SP = 1.744; relation accuracy 0.937 vs score is saturated (see docs/08)"
+  "avg_runtime": 0.038495855004293845,
+  "notes": "Stage 2 (no SA): GNN predicts pairwise left/below relations from pins+connectivity; SP rebuilt via Borda + exact boundary re-insertion on Gamma-; row-fill legalisation with pinned-obstacle skip (no hull). 3-layer MPNN 444k params trained on 26k GT-derived SPs, acc_imp 0.942. oracle SP = 1.792. RuntimeFactor pinned to 1.0."
  }
 ]

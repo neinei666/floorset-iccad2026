@@ -72,13 +72,17 @@ def run_optimizer(optimizer_path: Path, data_path: Path):
             continue
         rt = time.perf_counter() - t0
 
-        # Local scoring must use RuntimeFactor = 1.0 (the official local
-        # evaluator does exactly this; the cross-submission median only exists
-        # on the leaderboard).  Passing median_runtime=1.0 would make the
-        # factor equal to our own runtime in seconds (~0.03) and hit the 0.7 cap.
+        # Local scoring must use RuntimeFactor == 1.0.  evaluate_solution
+        # computes  runtime_factor = runtime / max(median_runtime, 0.01)  and
+        # then  max(0.7, runtime_factor ** 0.3).  The 0.01 floor means that
+        # passing a sub-10 ms runtime silently turns the factor into rt/0.01,
+        # i.e. a bonus, so the reported score would depend on how the timer
+        # happened to run.  Passing identical values >= 0.01 makes the ratio
+        # exactly 1 for every case.
+        rt_eval = max(rt, 0.02)
         m = evaluate_solution(
-            {"positions": positions, "runtime": rt}, baseline, constraints,
-            b2b, p2b, pins, area_target, target_pos, median_runtime=max(rt, 1e-9),
+            {"positions": positions, "runtime": rt_eval}, baseline, constraints,
+            b2b, p2b, pins, area_target, target_pos, median_runtime=rt_eval,
         )
         q = 1 + 0.5 * (max(0.0, m.hpwl_gap) + max(0.0, m.area_gap))
         v = math.exp(2.0 * m.violations_relative)

@@ -1,15 +1,15 @@
 {
  "id": "v6",
- "name": "analytic + portfolio (rows vs treemap)",
- "notes": "same analytic centres; rows vs treemap, feasible one preferred, then local-cost proxy",
- "date": "2026-11-20T01:24:03",
+ "name": "analytic portfolio",
+ "notes": "rescored with RuntimeFactor pinned to 1.0",
+ "date": "2026-11-20T19:19:54",
  "optimizer": "v6_hybrid.py",
- "git": "81ea1d5",
- "total_score": 3.9009290021411815,
+ "git": "6903d99",
+ "total_score": 3.9009850302827322,
  "num_feasible": 100,
- "avg_runtime": 0.07810079000424594,
- "max_runtime": 0.25914749992080033,
- "elapsed": 13.660380601882935,
+ "avg_runtime": 0.09084849299513735,
+ "max_runtime": 0.3913683999562636,
+ "elapsed": 14.502209663391113,
  "cases": [
   {
    "idx": 0,
@@ -29,7 +29,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.013216599938459694,
+   "runtime": 0.00637389998883009,
    "cost": 2.438918277323265,
    "quality": 1.3269179999262588,
    "violation_factor": 1.8380324009914732
@@ -52,7 +52,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.017094200011342764,
+   "runtime": 0.017626999993808568,
    "cost": 3.2248656448365254,
    "quality": 1.325781901826682,
    "violation_factor": 2.4324254542872077
@@ -75,7 +75,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.011278399964794517,
+   "runtime": 0.024392600054852664,
    "cost": 2.10258131062997,
    "quality": 1.2518810584244902,
    "violation_factor": 1.6795376018198551
@@ -98,8 +98,8 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.004168400075286627,
-   "cost": 2.080611319254476,
+   "runtime": 0.004534500068984926,
+   "cost": 2.705204731507492,
    "quality": 1.2535090100798174,
    "violation_factor": 2.158105533948446
   },
@@ -121,7 +121,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02073650003876537,
+   "runtime": 0.021204399992711842,
    "cost": 3.0682518330482775,
    "quality": 1.3786544177943487,
    "violation_factor": 2.225540928492468
@@ -144,7 +144,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.025417999946512282,
+   "runtime": 0.011836200021207333,
    "cost": 4.238292382386338,
    "quality": 1.4928427486397777,
    "violation_factor": 2.8390749034003155
@@ -167,7 +167,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.01309010002296418,
+   "runtime": 0.006541999988257885,
    "cost": 2.839337651932111,
    "quality": 1.2049377991881391,
    "violation_factor": 2.3564184423836605
@@ -190,7 +190,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.021862100111320615,
+   "runtime": 0.010440999991260469,
    "cost": 3.4860132420881835,
    "quality": 1.244153918593276,
    "violation_factor": 2.801914771148014
@@ -213,7 +213,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.016285999910905957,
+   "runtime": 0.008501300006173551,
    "cost": 2.6936880593338715,
    "quality": 1.318672522895052,
    "violation_factor": 2.042727070266142
@@ -236,8 +236,8 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.005652300082147121,
-   "cost": 3.438823901876975,
+   "runtime": 0.005459500011056662,
+   "cost": 4.08077240270118,
    "quality": 1.859991651309248,
    "violation_factor": 2.1939735051115545
   },
@@ -259,7 +259,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.030093600042164326,
+   "runtime": 0.013573699980042875,
    "cost": 3.737341214385604,
    "quality": 1.918814959131626,
    "violation_factor": 1.9477340410546757
@@ -282,8 +282,8 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.008342099958099425,
-   "cost": 3.7241991951278544,
+   "runtime": 0.004177100025117397,
+   "cost": 3.9323329746601936,
    "quality": 1.5537346017396352,
    "violation_factor": 2.530891035224012
   },
@@ -305,7 +305,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.03132129996083677,
+   "runtime": 0.014225299935787916,
    "cost": 2.3289191179847752,
    "quality": 1.2324950685120728,
    "violation_factor": 1.8895971087303076
@@ -328,7 +328,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.01889780000783503,
+   "runtime": 0.008717699907720089,
    "cost": 2.5149782906495806,
    "quality": 1.6627470235725852,
    "violation_factor": 1.5125441543391775
@@ -351,7 +351,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.016400799970142543,
+   "runtime": 0.007954500033520162,
    "cost": 3.4507211005506777,
    "quality": 1.3634411962130366,
    "violation_factor": 2.530891035224012
@@ -374,7 +374,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.025633599958382547,
+   "runtime": 0.011777700041420758,
    "cost": 3.3338138934404578,
    "quality": 1.7844619870193963,
    "violation_factor": 1.8682459574322223
@@ -397,7 +397,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.01637760002631694,
+   "runtime": 0.007601300021633506,
    "cost": 5.0677418522078534,
    "quality": 1.9772734569246646,
    "violation_factor": 2.562994933482758
@@ -420,7 +420,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.01589610008522868,
+   "runtime": 0.007758000050671399,
    "cost": 3.9803492362146833,
    "quality": 1.6036441835767725,
    "violation_factor": 2.482065084623012
@@ -443,7 +443,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.01722799998242408,
+   "runtime": 0.007888499996624887,
    "cost": 3.722782289985209,
    "quality": 1.7880720686831186,
    "violation_factor": 2.0820090840784555
@@ -466,7 +466,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.015049499925225973,
+   "runtime": 0.006881400011479855,
    "cost": 3.0921814267915275,
    "quality": 1.4606430810233062,
    "violation_factor": 2.117000016612675
@@ -489,7 +489,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.026686899946071208,
+   "runtime": 0.025962900021113455,
    "cost": 2.7947848302283407,
    "quality": 1.592420395082637,
    "violation_factor": 1.7550546569602985
@@ -512,7 +512,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.034409399959258735,
+   "runtime": 0.015516099985688925,
    "cost": 4.013722387256059,
    "quality": 2.101518677937398,
    "violation_factor": 1.9099151624935606
@@ -535,7 +535,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.017039600061252713,
+   "runtime": 0.017103299964219332,
    "cost": 3.702073977308315,
    "quality": 1.6634490653092675,
    "violation_factor": 2.225540928492468
@@ -558,7 +558,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.09657890000380576,
+   "runtime": 0.09733049990609288,
    "cost": 2.9866024543232856,
    "quality": 1.5017580248792628,
    "violation_factor": 1.988737469582292
@@ -581,7 +581,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.021568499971181154,
+   "runtime": 0.0490585999796167,
    "cost": 3.596848965802616,
    "quality": 1.7608074118947235,
    "violation_factor": 2.042727070266142
@@ -604,7 +604,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.018670000019483268,
+   "runtime": 0.019445099984295666,
    "cost": 3.4698567935908375,
    "quality": 1.8167596455230175,
    "violation_factor": 1.9099151624935606
@@ -627,7 +627,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.012142700026743114,
+   "runtime": 0.012228399980813265,
    "cost": 3.133828419793923,
    "quality": 1.4081198775871127,
    "violation_factor": 2.225540928492468
@@ -650,7 +650,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02687370008789003,
+   "runtime": 0.027272299979813397,
    "cost": 4.258391038403429,
    "quality": 1.3780731704712412,
    "violation_factor": 3.0901051770329757
@@ -673,7 +673,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.06642619997728616,
+   "runtime": 0.0672804000787437,
    "cost": 4.9314193710303345,
    "quality": 2.242851536426702,
    "violation_factor": 2.198727508681668
@@ -696,7 +696,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.024508100003004074,
+   "runtime": 0.024449200020171702,
    "cost": 3.388623259871224,
    "quality": 1.5387186685145373,
    "violation_factor": 2.2022370490523553
@@ -719,7 +719,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.0827220999635756,
+   "runtime": 0.08551680005621165,
    "cost": 3.5977455182611298,
    "quality": 1.6670850714509473,
    "violation_factor": 2.158105533948446
@@ -742,7 +742,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.11212890001479536,
+   "runtime": 0.06424850004259497,
    "cost": 3.3019458886316473,
    "quality": 1.5597287967502975,
    "violation_factor": 2.117000016612675
@@ -765,7 +765,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02285260008648038,
+   "runtime": 0.010594099992886186,
    "cost": 3.936719378835472,
    "quality": 1.9549169886805418,
    "violation_factor": 2.0137527074704766
@@ -788,7 +788,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.04017069994006306,
+   "runtime": 0.018442400032654405,
    "cost": 4.656139480350751,
    "quality": 1.6250768194191778,
    "violation_factor": 2.8651811561836884
@@ -811,7 +811,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02766600006725639,
+   "runtime": 0.02842940005939454,
    "cost": 3.442817893420786,
    "quality": 1.5774387481479706,
    "violation_factor": 2.1825366578974355
@@ -834,7 +834,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.03463689994532615,
+   "runtime": 0.035277399932965636,
    "cost": 5.184492931606662,
    "quality": 2.0683540017488347,
    "violation_factor": 2.5065791093899157
@@ -857,7 +857,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.07727820007130504,
+   "runtime": 0.07637410005554557,
    "cost": 4.009421225173993,
    "quality": 1.6767409962700208,
    "violation_factor": 2.391198899587423
@@ -880,7 +880,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.03978260001167655,
+   "runtime": 0.09002470003906637,
    "cost": 3.415652701169702,
    "quality": 1.6432258398790496,
    "violation_factor": 2.0786264543047306
@@ -903,7 +903,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02212019998114556,
+   "runtime": 0.04884419997688383,
    "cost": 3.287599360819462,
    "quality": 1.5886504680516027,
    "violation_factor": 2.0694290071569563
@@ -926,7 +926,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.06306399998720735,
+   "runtime": 0.06450500001665205,
    "cost": 3.7147444022340435,
    "quality": 1.5182722825317514,
    "violation_factor": 2.446691838462353
@@ -949,7 +949,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.09855750005226582,
+   "runtime": 0.0997984999557957,
    "cost": 4.153773580428998,
    "quality": 2.033445211987039,
    "violation_factor": 2.042727070266142
@@ -972,7 +972,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.036950299981981516,
+   "runtime": 0.03722250007558614,
    "cost": 3.2864526637267715,
    "quality": 1.4125044308602117,
    "violation_factor": 2.3266848527514563
@@ -995,7 +995,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.019962099962867796,
+   "runtime": 0.043130200006999075,
    "cost": 3.8646659681090116,
    "quality": 1.5029514512977102,
    "violation_factor": 2.5713844347880297
@@ -1018,7 +1018,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.01576979993842542,
+   "runtime": 0.035199199919588864,
    "cost": 3.6673200226570053,
    "quality": 1.418303098897555,
    "violation_factor": 2.585709659315846
@@ -1041,7 +1041,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02865270001348108,
+   "runtime": 0.06304289994295686,
    "cost": 2.654052339540522,
    "quality": 1.3237061381003294,
    "violation_factor": 2.0050162669407823
@@ -1064,7 +1064,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.031754600000567734,
+   "runtime": 0.07370279997121543,
    "cost": 4.119773452188881,
    "quality": 2.1482109593651955,
    "violation_factor": 1.9177694975573023
@@ -1087,7 +1087,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.06795199995394796,
+   "runtime": 0.15640830004122108,
    "cost": 4.230974133844558,
    "quality": 1.8668461197867887,
    "violation_factor": 2.2663754066284665
@@ -1110,7 +1110,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.011998999980278313,
+   "runtime": 0.011430699960328639,
    "cost": 3.2658169981861733,
    "quality": 1.4036353029608337,
    "violation_factor": 2.3266848527514563
@@ -1133,7 +1133,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.057895699981600046,
+   "runtime": 0.05750240001361817,
    "cost": 4.173331380418556,
    "quality": 1.9517269754086786,
    "violation_factor": 2.1382762204968184
@@ -1156,7 +1156,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.043736300081945956,
+   "runtime": 0.019369599991478026,
    "cost": 4.226100611739328,
    "quality": 1.7617008363742361,
    "violation_factor": 2.398875293967098
@@ -1179,7 +1179,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.042080899933353066,
+   "runtime": 0.019313100026920438,
    "cost": 4.810282530619181,
    "quality": 1.8076585992870335,
    "violation_factor": 2.6610569786332583
@@ -1202,7 +1202,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.16932139999698848,
+   "runtime": 0.08325459994375706,
    "cost": 3.8228481398049796,
    "quality": 2.2077549143102453,
    "violation_factor": 1.7315545829050176
@@ -1225,7 +1225,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.019541200017556548,
+   "runtime": 0.019527799915522337,
    "cost": 5.572320742205712,
    "quality": 1.8792168026959166,
    "violation_factor": 2.965235695110689
@@ -1248,7 +1248,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02968219993636012,
+   "runtime": 0.02983240003231913,
    "cost": 3.821003923756459,
    "quality": 1.7643563023183346,
    "violation_factor": 2.1656645648816646
@@ -1271,7 +1271,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.071036999928765,
+   "runtime": 0.03153899998869747,
    "cost": 4.603172218434458,
    "quality": 1.8003303364611527,
    "violation_factor": 2.5568486656080878
@@ -1294,7 +1294,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.16015509993303567,
+   "runtime": 0.07210890005808324,
    "cost": 3.6974378198326647,
    "quality": 1.820856082168013,
    "violation_factor": 2.030604096634748
@@ -1317,7 +1317,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.04641609999816865,
+   "runtime": 0.03665889997500926,
    "cost": 4.013593237425334,
    "quality": 1.506961048912354,
    "violation_factor": 2.663368930684795
@@ -1340,7 +1340,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.11190770007669926,
+   "runtime": 0.09421110001858324,
    "cost": 3.8511629605499014,
    "quality": 1.9124309287148966,
    "violation_factor": 2.0137527074704766
@@ -1363,7 +1363,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.03002329997252673,
+   "runtime": 0.02963650005403906,
    "cost": 4.423816845301521,
    "quality": 1.6274312688943364,
    "violation_factor": 2.718281828459045
@@ -1386,7 +1386,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.060417599976062775,
+   "runtime": 0.06035269994754344,
    "cost": 4.000836625832788,
    "quality": 1.697846423993227,
    "violation_factor": 2.3564184423836605
@@ -1409,7 +1409,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.020937600056640804,
+   "runtime": 0.047898099990561604,
    "cost": 4.927160481782213,
    "quality": 1.8968932198117678,
    "violation_factor": 2.597489637435229
@@ -1432,7 +1432,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.05065420002210885,
+   "runtime": 0.05060560000129044,
    "cost": 5.928963376053215,
    "quality": 2.379299006840843,
    "violation_factor": 2.491895032531242
@@ -1455,7 +1455,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.03526860009878874,
+   "runtime": 0.034723600023426116,
    "cost": 3.1540613820281362,
    "quality": 1.4279475303753832,
    "violation_factor": 2.208807617181135
@@ -1478,7 +1478,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.02311890001874417,
+   "runtime": 0.023100599995814264,
    "cost": 4.904433671790739,
    "quality": 2.006762256614949,
    "violation_factor": 2.443953515482021
@@ -1501,7 +1501,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.0994712000247091,
+   "runtime": 0.18067329993937165,
    "cost": 4.4385402308068125,
    "quality": 1.95208293466878,
    "violation_factor": 2.273745726669099
@@ -1524,7 +1524,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.05344579997472465,
+   "runtime": 0.05261459993198514,
    "cost": 3.8782115341392065,
    "quality": 1.716966872225972,
    "violation_factor": 2.2587573452196406
@@ -1547,7 +1547,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.029219800024293363,
+   "runtime": 0.02936699998099357,
    "cost": 4.554916952521175,
    "quality": 1.744045297327795,
    "violation_factor": 2.611696473423118
@@ -1570,7 +1570,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.03716000006534159,
+   "runtime": 0.03665609995368868,
    "cost": 5.582842124563306,
    "quality": 2.178249379906885,
    "violation_factor": 2.562994933482758
@@ -1593,7 +1593,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.11488280002959073,
+   "runtime": 0.06421480001881719,
    "cost": 4.08017670270919,
    "quality": 1.890628905086094,
    "violation_factor": 2.158105533948446
@@ -1616,7 +1616,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.08912819996476173,
+   "runtime": 0.04347579996101558,
    "cost": 3.9968871163959117,
    "quality": 1.9246547605344257,
    "violation_factor": 2.0766774376128017
@@ -1639,7 +1639,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.13063510006759316,
+   "runtime": 0.05696449999231845,
    "cost": 4.302574281515764,
    "quality": 2.184195158096121,
    "violation_factor": 1.9698671456016563
@@ -1662,7 +1662,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.12568719999399036,
+   "runtime": 0.12402620003558695,
    "cost": 3.345489889638115,
    "quality": 1.7176317808906654,
    "violation_factor": 1.9477340410546757
@@ -1685,7 +1685,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.14222040004096925,
+   "runtime": 0.20651839999482036,
    "cost": 3.911203404812306,
    "quality": 1.8719917997073179,
    "violation_factor": 2.089327210420374
@@ -1708,7 +1708,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.15010770002845675,
+   "runtime": 0.14840920001734048,
    "cost": 2.687791721103419,
    "quality": 1.46459254544307,
    "violation_factor": 1.835180528172295
@@ -1731,7 +1731,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.1651351999025792,
+   "runtime": 0.068581199971959,
    "cost": 5.1287272898298095,
    "quality": 2.478329661028483,
    "violation_factor": 2.0694290071569563
@@ -1754,7 +1754,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.09634419996291399,
+   "runtime": 0.09589550003875047,
    "cost": 4.371953688466758,
    "quality": 1.9109944683253273,
    "violation_factor": 2.2877898188256176
@@ -1777,7 +1777,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.19271859992295504,
+   "runtime": 0.1921034000115469,
    "cost": 4.488016802173054,
    "quality": 2.2023974240462008,
    "violation_factor": 2.037786983026778
@@ -1800,7 +1800,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.14171910006552935,
+   "runtime": 0.19456840003840625,
    "cost": 3.4431915466164056,
    "quality": 1.6187946600659116,
    "violation_factor": 2.1270094543530376
@@ -1823,7 +1823,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.2362746000289917,
+   "runtime": 0.19823120010551065,
    "cost": 2.7768728397879414,
    "quality": 1.3498776265865529,
    "violation_factor": 2.0571293168328477
@@ -1846,7 +1846,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.036313300020992756,
+   "runtime": 0.016382899950258434,
    "cost": 3.731406258877285,
    "quality": 1.7387193075361256,
    "violation_factor": 2.1460659249047636
@@ -1869,7 +1869,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.12127570004668087,
+   "runtime": 0.12405340000987053,
    "cost": 5.045342263779504,
    "quality": 1.9466005456116198,
    "violation_factor": 2.5918734458148744
@@ -1892,7 +1892,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.10987529996782541,
+   "runtime": 0.23306259990204126,
    "cost": 3.1683292343445437,
    "quality": 1.2925960906021758,
    "violation_factor": 2.4511363274110853
@@ -1915,7 +1915,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.25914749992080033,
+   "runtime": 0.3317215999122709,
    "cost": 3.135013076608936,
    "quality": 1.5914845240242885,
    "violation_factor": 1.9698671456016563
@@ -1938,7 +1938,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.11734310002066195,
+   "runtime": 0.21232069993857294,
    "cost": 2.8860937872225185,
    "quality": 1.5553834998882832,
    "violation_factor": 1.8555512434263415
@@ -1961,7 +1961,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.1556265999097377,
+   "runtime": 0.23204329994041473,
    "cost": 3.642577665200878,
    "quality": 1.3400294358976763,
    "violation_factor": 2.718281828459045
@@ -1984,7 +1984,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.191959899966605,
+   "runtime": 0.23473829997237772,
    "cost": 3.2486943455796236,
    "quality": 1.5345745489306735,
    "violation_factor": 2.117000016612675
@@ -2007,7 +2007,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.2069041000213474,
+   "runtime": 0.26458329998422414,
    "cost": 3.7474921398197316,
    "quality": 1.746214827946646,
    "violation_factor": 2.1460659249047636
@@ -2030,7 +2030,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.16717790008988231,
+   "runtime": 0.2654762000311166,
    "cost": 3.655204252559045,
    "quality": 1.7366638204193217,
    "violation_factor": 2.1047275872174773
@@ -2053,7 +2053,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.1334796000737697,
+   "runtime": 0.2201335000572726,
    "cost": 4.264107393638211,
    "quality": 1.8679396785245437,
    "violation_factor": 2.2827864532576143
@@ -2076,7 +2076,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.16480460006278008,
+   "runtime": 0.19576569995842874,
    "cost": 3.1753955366000213,
    "quality": 1.944230298457229,
    "violation_factor": 1.6332404340780704
@@ -2099,7 +2099,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.09843180002644658,
+   "runtime": 0.21982579992618412,
    "cost": 4.555014337263472,
    "quality": 2.1353977321149546,
    "violation_factor": 2.1330987987666656
@@ -2122,7 +2122,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.2502238000743091,
+   "runtime": 0.3280685000354424,
    "cost": 3.1974004749841614,
    "quality": 1.3044564022113319,
    "violation_factor": 2.4511363274110853
@@ -2145,7 +2145,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.10010420007165521,
+   "runtime": 0.21543500002007931,
    "cost": 4.543183917076187,
    "quality": 1.9280038873233738,
    "violation_factor": 2.3564184423836605
@@ -2168,7 +2168,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.1535175999160856,
+   "runtime": 0.24678199994377792,
    "cost": 4.8806498565614485,
    "quality": 1.9151472399121694,
    "violation_factor": 2.5484462786189117
@@ -2191,7 +2191,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.18845160002820194,
+   "runtime": 0.19958939997013658,
    "cost": 5.775248852124108,
    "quality": 2.516356736594663,
    "violation_factor": 2.2950835102735234
@@ -2214,7 +2214,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.214478199952282,
+   "runtime": 0.2837047999491915,
    "cost": 4.2533507661969345,
    "quality": 1.8767194321634282,
    "violation_factor": 2.2663754066284665
@@ -2237,7 +2237,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.24082830001134425,
+   "runtime": 0.30010660004336387,
    "cost": 2.930293744924704,
    "quality": 1.5836274291554053,
    "violation_factor": 1.850368142769234
@@ -2260,7 +2260,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.22893590002786368,
+   "runtime": 0.3913683999562636,
    "cost": 2.6870826566846686,
    "quality": 1.4263557394360726,
    "violation_factor": 1.8838797239649627
@@ -2283,7 +2283,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.12183950003236532,
+   "runtime": 0.20099619997199625,
    "cost": 3.656777746142681,
    "quality": 1.7608790271955996,
    "violation_factor": 2.0766774376128017
@@ -2306,7 +2306,7 @@
    "overlaps": 0,
    "area_viol": 0,
    "dim_viol": 0,
-   "runtime": 0.2500496000284329,
+   "runtime": 0.3614504999713972,
    "cost": 4.242604347674453,
    "quality": 2.0115562111430947,
    "violation_factor": 2.109115481920107
