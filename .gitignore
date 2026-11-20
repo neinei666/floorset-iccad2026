@@ -1,7 +1,12 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 .chrome/
 _smoke.json
 dashboard.png
 _dash.js
 _dash_test.js
+gnn/data/
+gnn/ckpt/*_history.json
+gnn/ckpt/smoke.pt
+gnn/ckpt/time.pt
+gnn/_dbg.py

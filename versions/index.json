@@ -52,5 +52,14 @@
   "num_feasible": 100,
   "avg_runtime": 0.3247884489980061,
   "notes": "LSE HPWL + boundary/group springs + centre repulsion; best of {LSE portfolio, quadratic rows} by local cost"
+ },
+ {
+  "id": "v8",
+  "name": "relation GNN + sequence pair + row fill",
+  "date": "2026-11-20T18:24:25",
+  "total_score": 2.4360226638873566,
+  "num_feasible": 100,
+  "avg_runtime": 0.04843631900381297,
+  "notes": "Stage 2: GNN predicts pairwise left/below relations, SP rebuilt with boundary hard-order, row-fill legalisation with pinned obstacles"
  }
 ]
