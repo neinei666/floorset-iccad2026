@@ -10,3 +10,4 @@ gnn/ckpt/*_history.json
 gnn/ckpt/smoke.pt
 gnn/ckpt/time.pt
 gnn/_dbg.py
+.ssh_known_hosts
