@@ -11,3 +11,11 @@ gnn/ckpt/smoke.pt
 gnn/ckpt/time.pt
 gnn/_dbg.py
 .ssh_known_hosts
+
+# Local row search builds
+optimizers/row_search.so
+optimizers/row_search.dll
+optimizers/row_search.dylib
+optimizers/row_search.obj
+optimizers/row_search.lib
+optimizers/row_search.exp

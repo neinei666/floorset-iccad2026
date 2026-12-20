@@ -74,6 +74,10 @@ def predict_pair_probs(net, area, b2b, p2b, pins, cons):
 
 
 class GNNOptimizer(FloorplanOptimizer):
+    select_pool = None  # v8 keeps its single-candidate selection
+    row_order = None
+    share_shapes = None
+
     def __init__(self, verbose=False, dens=0.96, lam=3.0, boundary_repair=True):
         super().__init__(verbose)
         self.dens = dens
@@ -117,5 +121,6 @@ class GNNOptimizer(FloorplanOptimizer):
 
         pos = PL.place(gp, gm, area, cons, wl, hl, pre_xy, dens=self.dens,
                        b2b=b2b_connectivity, p2b=p2b_connectivity, pins=pins_pos,
-                       lam=self.lam)
+                       lam=self.lam, select_pool=self.select_pool, row_order=self.row_order,
+                       share_shapes=self.share_shapes)
         return pos

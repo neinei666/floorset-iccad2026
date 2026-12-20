@@ -3,7 +3,34 @@
 > 本文件替代原来的 `workspace/introduction.md`（那份是 AI 生成、有 3 处错误，已弃用）。
 > 一切以 `FloorplanningContest_ICCAD_2026_v10.pdf` + `FloorSet/iccad2026contest/` 代码为准。
 
-## 0. 当前状态（先读这段）
+## v9–v14 代码与复现
+
+v9 开始沿用 v8 的网络和序列对，改进候选选择与布局解码。以下成本由官方评估器在 100 个公开验证样例上计算，时间因子为 1，越低越好。各版均有 100 个可行解。
+
+| 版本 | 入口 | 成本 | 主要变化 |
+|---|---|---:|---|
+| v9c | [v9c_shared.py](optimizers/v9c_shared.py) | 1.480837 | v9a 修复后重选，v9b 按空间顺序排组，v9c 共享同形尺寸 |
+| v10b | [v10_rows.py](optimizers/v10_rows.py) | 1.216073 | C++ 行搜索，默认 11,000 步。v10.json 记录早期的 5,000 步实验 |
+| v11 | [v11.py](optimizers/v11.py) | 1.145628 | 行端叠放和局部调整 |
+| v12 | [v12.py](optimizers/v12.py) | 1.077368 | 行列重排与线性规划 |
+| v13 | [v13.py](optimizers/v13.py) | 1.038110 | 多阶段线长与面积优化 |
+| v14 | [v14.py](optimizers/v14.py) | 1.030430 | 模块交换与分离轴调整 |
+| v14 短时版 | [v14_sprint.py](optimizers/v14_sprint.py) | 1.106614 | 独立的短预算搜索，失败时回退到 v9c |
+
+将本仓库与 [IntelLabs/FloorSet](https://github.com/IntelLabs/FloorSet/tree/62734a5c14fc50c963dfb994a02e6d4a67695aa1) 放在同一父目录下，官方目录命名为 `FloorSet`。以下命令在本仓库根目录执行。v10 及以后需要 C++17 编译器，动态库按本机平台构建。GNN 权重位于 `gnn/ckpt/gnn.pt`。
+
+```bash
+python -m pip install -r ../FloorSet/iccad2026contest/requirements.txt scipy
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python build_rows.py
+python -m unittest test_v9
+python verify_v14.py
+python run_eval.py --optimizer optimizers/v14.py --id v14_local --name v14
+```
+
+`verify_v14.py` 会用官方评估器复核保存的各阶段布局。加上 `--solve` 可以重新求解。要重做 v12 消融实验，先运行 `python verify_v12.py` 生成对照坐标，再运行 `python ablate_v12.py`。脚本默认使用公开验证集，运行时间会随机器和负载变化。
+
+## 0. v1–v8 阶段记录
 
 **技术路线：解析 → 翻译 → 解码**
 

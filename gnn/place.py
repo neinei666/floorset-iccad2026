@@ -205,7 +205,8 @@ def _hpwl(X, Y, WD, HT, b, p):
 
 
 def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
-          b2b=None, p2b=None, pins=None, lam=3.0):
+          b2b=None, p2b=None, pins=None, lam=3.0, select_pool=None, row_order=None,
+          share_shapes=None):
     """Build legal positions for one case.
 
     `area`    (n,) area targets
@@ -232,6 +233,9 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
     x0 = np.asarray(x0)
     y0 = np.asarray(y0)
 
+    # Optional shape tie AFTER decoding: never changes the network or the SP.
+    if share_shapes is not None:
+        mib = share_shapes(mib, fixed, pre, ws, hs, area)
     pre_idx = [i for i in range(n) if pre[i]]
     free = [i for i in range(n) if not pre[i]]
     if not free:
@@ -311,9 +315,18 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
                 rows[r].append(i)
                 rowmy[r] = float(np.mean([y0[k] for k in rows[r]]))
         rows = [g for g in rows if g]
+        if row_order is not None:
+            return [row_order(g, x0 + ws/2, bnd, clu, mib) for g in rows]
         return [_row_order(g, xkey, bnd, clu, mib) for g in rows]
 
     # ---- search (row count, canvas width) by the emitted bounding box -----
+    # Scalar operations in the inner loops are cheaper on Python lists.
+    # Keep the original numpy path for an exact v8 / v9a paired comparison.
+    fast = row_order is not None and select_pool is not None
+    emit_args = (area, ws, hs, fixed)
+    if fast:
+        emit_args = tuple(a.tolist() for a in emit_args)
+    pool = []
     best = None
     for nr in (nrows - 2, nrows - 1, nrows, nrows + 1, nrows + 2):
         if nr < max(2, len(left_pool), len(right_pool)):
@@ -321,9 +334,10 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
         rows = _assemble(nr)
         if rows is None:
             continue
-        for W in np.linspace(0.55, 1.85, 27) * W0:
-            hrs = _heights(rows, area, ws, hs, fixed, W, pre_rng)
-            X, Y, WD, HT, Hf = _emit(rows, hrs, area, ws, hs, fixed, bnd,
+        widths = np.linspace(0.55, 1.85, 27) * W0
+        for W in (widths.tolist() if fast else widths):
+            hrs = _heights(rows, *emit_args, W, pre_rng)
+            X, Y, WD, HT, Hf = _emit(rows, hrs, *emit_args, bnd,
                                      pre_idx, pre_xy, wl, hl)
             x1 = float((X + WD).max())
             y1 = float((Y + HT).max())
@@ -336,17 +350,25 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
                 score = box / A_est + lam * hp / math.sqrt(A_est)
             else:
                 score = box
+            if select_pool is not None:
+                pool.append((score, rows, X, Y, WD, HT, Hf))
             if best is None or score < best[0]:
                 best = (score, W, rows, hrs)
+    if select_pool is not None and pool:
+        winner = select_pool(pool, area, cons, wl, hl, pre_xy, top, bnet, pnet)
+        if winner is not None:
+            return winner
     _, W, rows, row_h = best
 
     X, Y, WD, HT, H_free = _emit(rows, row_h, area, ws, hs, fixed, bnd,
                                  pre_idx, pre_xy, wl, hl)
+    return _finish(rows, X, Y, WD, HT, H_free, bnd, pre, top)
+
+
+def _finish(rows, X, Y, WD, HT, H_free, bnd, pre, top):
+    n = len(X)
     x1 = float((X + WD).max())
     y1 = float((Y + HT).max())
-    if pre_idx:
-        x1 = max(x1, Wp)
-        y1 = max(y1, Hp)
 
     # ---- honour the outer edges ------------------------------------------
     if top and y1 > H_free + 1e-9:                  # lift the top row
@@ -366,6 +388,11 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
             if not clash:
                 X[i] = nx
 
+    _repair(X, Y, WD, HT, pre)
+    return [[float(X[i]), float(Y[i]), float(WD[i]), float(HT[i])] for i in range(n)]
+
+
+def _repair(X, Y, WD, HT, pre):
     # ---- last-resort overlap repair (rare: ~2 pairs on ~5% of the cases) --
     for _ in range(80):
         x1m = X + WD
@@ -411,5 +438,3 @@ def place(gp, gm, area, cons, wl, hl, pre_xy, dens=0.96, nrows=None, xorder=1,
             moved = True
         if not moved:
             break
-
-    return [[float(X[i]), float(Y[i]), float(WD[i]), float(HT[i])] for i in range(n)]

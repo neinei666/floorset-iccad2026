@@ -61,5 +61,140 @@
   "num_feasible": 100,
   "avg_runtime": 0.03509754800470546,
   "notes": "Stage 2: GNN predicts pairwise left/below relations; SP rebuilt (Borda + boundary re-insertion); row-fill legalisation with pinned-obstacle skip. All paths repo-relative."
+ },
+ {
+  "id": "v8_repeat",
+  "name": "v8 repeat",
+  "date": "2026-12-20T16:08:25",
+  "total_score": 1.710423003028632,
+  "num_feasible": 100,
+  "avg_runtime": 0.07434251189000066,
+  "notes": ""
+ },
+ {
+  "id": "v9a",
+  "name": "v9a same-pool rerank",
+  "date": "2026-12-20T16:10:16",
+  "total_score": 1.6391384363319612,
+  "num_feasible": 100,
+  "avg_runtime": 0.14414446535999786,
+  "notes": ""
+ },
+ {
+  "id": "v9b",
+  "name": "v9b spatial cluster order",
+  "date": "2026-12-20T16:12:09",
+  "total_score": 1.5712069005806042,
+  "num_feasible": 100,
+  "avg_runtime": 0.127344607120001,
+  "notes": ""
+ },
+ {
+  "id": "v9c",
+  "name": "v9c shared shapes",
+  "date": "2026-12-20T16:13:18",
+  "total_score": 1.4808374855194408,
+  "num_feasible": 100,
+  "avg_runtime": 0.12809307195000316,
+  "notes": ""
+ },
+ {
+  "id": "v10",
+  "name": "v10 row annealing 5k",
+  "date": "2026-12-20T16:22:10",
+  "total_score": 1.3254227443320048,
+  "num_feasible": 100,
+  "avg_runtime": 0.08911907976998236,
+  "notes": ""
+ },
+ {
+  "id": "v10b",
+  "name": "v10b lower temperature",
+  "date": "2026-12-20T16:22:48",
+  "total_score": 1.2160725038362108,
+  "num_feasible": 100,
+  "avg_runtime": 0.11468119769000623,
+  "notes": ""
+ },
+ {
+  "id": "v11",
+  "name": "v11 edge stacking and local cuts",
+  "date": "2026-12-20T16:30:53",
+  "total_score": 1.1456278165259433,
+  "num_feasible": 100,
+  "avg_runtime": 0.15407623246001095,
+  "notes": ""
+ },
+ {
+  "id": "v11_fast",
+  "name": "v11 fast",
+  "date": "2026-12-20T16:31:14",
+  "total_score": 1.1675477800418854,
+  "num_feasible": 100,
+  "avg_runtime": 0.11013789292000183,
+  "notes": ""
+ },
+ {
+  "id": "v12_fast",
+  "name": "v12 fast columns",
+  "date": "2026-12-20T16:40:27",
+  "total_score": 1.0941592223875243,
+  "num_feasible": 100,
+  "avg_runtime": 0.3028481256499754,
+  "notes": ""
+ },
+ {
+  "id": "v12",
+  "name": "v12 multi-axis LP",
+  "date": "2026-12-20T16:40:45",
+  "total_score": 1.0773683364561246,
+  "num_feasible": 100,
+  "avg_runtime": 0.5819689070399773,
+  "notes": ""
+ },
+ {
+  "id": "v13_fast",
+  "name": "v13 fast",
+  "date": "2026-12-20T16:54:37",
+  "total_score": 1.0550115529720583,
+  "num_feasible": 100,
+  "avg_runtime": 1.2130866700000298,
+  "notes": "Public 100. RuntimeFactor=1. Cumulative solve time with two independent case workers."
+ },
+ {
+  "id": "v13_balanced",
+  "name": "v13 balanced",
+  "date": "2026-12-20T16:54:37",
+  "total_score": 1.041570757597055,
+  "num_feasible": 100,
+  "avg_runtime": 2.2674376642500467,
+  "notes": "Public 100. RuntimeFactor=1. Cumulative solve time with two independent case workers."
+ },
+ {
+  "id": "v13",
+  "name": "v13 full",
+  "date": "2026-12-20T16:54:37",
+  "total_score": 1.0381096971433583,
+  "num_feasible": 100,
+  "avg_runtime": 3.0802202195600286,
+  "notes": "Public 100. RuntimeFactor=1. Cumulative solve time with two independent case workers."
+ },
+ {
+  "id": "v14",
+  "name": "v14 LP placement",
+  "date": "2026-12-20T19:04:42",
+  "total_score": 1.0304295819293627,
+  "num_feasible": 100,
+  "avg_runtime": 5.609538915480098,
+  "notes": "100 public validation cases. RuntimeFactor=1. Two independent processes, one case at a time per process. Elapsed is sum of solve times."
+ },
+ {
+  "id": "v14_sprint",
+  "name": "v14 sprint",
+  "date": "2026-12-20T19:04:42",
+  "total_score": 1.1066143991333506,
+  "num_feasible": 100,
+  "avg_runtime": 0.13820079868002721,
+  "notes": "100 public validation cases. RuntimeFactor=1. Two independent processes, one case at a time per process. Elapsed is sum of solve times."
  }
 ]
